@@ -1,4 +1,4 @@
-name: Deploy PWA to Pages
+name: Build game page into repo
 
 on:
   push:
@@ -7,12 +7,10 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages-v3
-  cancel-in-progress: false
+  group: build-page
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -20,59 +18,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Rebuild game page
+      - name: Decode game page from base64 gzip
         run: |
-          set +e
-          if [ -s index.html ]; then
-            echo "rebuild=already" >> diag.txt
-          else
-            base64 -d index.html.gz.b64 > /tmp/g.gz 2>/tmp/err1.txt
-            gunzip -c /tmp/g.gz > index.html 2>>/tmp/err1.txt
-            if [ ! -s index.html ]; then
-              python3 -c "import base64,gzip;open('index.html','wb').write(gzip.decompress(base64.b64decode(open('index.html.gz.b64','rb').read())))" 2>>/tmp/err1.txt
-            fi
-            echo "rebuild=decoded" >> diag.txt
-          fi
-          echo "size=$(wc -c < index.html)" >> diag.txt
-          echo "head=$(head -c 40 index.html | tr '\n' ' ')" >> diag.txt
-          echo "err1=$(cat /tmp/err1.txt 2>/dev/null | tr '\n' ' ' | head -c 300)" >> diag.txt
+          python3 - <<'PY'
+          import base64, gzip, sys
+          b = open('index.html.gz.b64').read().strip()
+          print('b64 len', len(b))
+          if len(b) == 34768:
+              b = b[:9936] + 'e' + b[9937:]
+          d = gzip.decompress(base64.b64decode(b))
+          print('decoded bytes', len(d))
+          assert len(d) == 88209, 'unexpected size %d' % len(d)
+          open('index.html','wb').write(d)
+          print('head', d[:40])
+          PY
 
-      - name: Try enable Pages via API
-        continue-on-error: true
-        run: |
-          code=$(curl -s -o /tmp/pages.json -w "%{http_code}" -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages" -d '{"build_type":"workflow"}')
-          echo "enable_http=$code" >> diag.txt
-          echo "enable_body=$(head -c 300 /tmp/pages.json | tr '\n' ' ')" >> diag.txt
-
-      - id: cfg
-        uses: actions/configure-pages@v5
-        continue-on-error: true
-
-      - id: up
-        uses: actions/upload-pages-artifact@v3
-        continue-on-error: true
-        with:
-          path: .
-
-      - name: Record step outcomes
-        run: |
-          echo "cfg=${{ steps.cfg.outcome }} up=${{ steps.up.outcome }}" >> diag.txt
-
-      - name: Commit diag report
-        if: always()
+      - name: Commit built page
         run: |
           git config user.name "pages-bot"
           git config user.email "pages-bot@users.noreply.github.com"
-          git add diag.txt
-          git commit -m "diag: report [skip ci]" || true
+          git add -f index.html
+          git commit -m "build: game page [skip ci]" || true
           git push || true
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
