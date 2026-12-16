@@ -1,11 +1,15 @@
 /* 四川麻将 · 血战到底 —— Service Worker */
-const VERSION = 'mj-v1';
+const VERSION = 'mj-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon.svg',
-  './icons/icon-maskable.svg'
+  './icons/icon-maskable.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {
