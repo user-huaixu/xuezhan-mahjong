@@ -1,5 +1,5 @@
 /* 四川麻将 · 血战到底 —— Service Worker */
-const VERSION = 'mj-v2';
+const VERSION = 'mj-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -38,16 +38,13 @@ self.addEventListener('fetch', (e) => {
 
   if (isHTML) {
     e.respondWith(
-      caches.match('./index.html').then((hit) => {
-        const net = fetch(req).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(VERSION).then((c) => c.put('./index.html', copy));
-          }
-          return res;
-        }).catch(() => hit);
-        return hit || net;
-      })
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put('./index.html', copy));
+        }
+        return res;
+      }).catch(() => caches.match('./index.html'))
     );
     return;
   }
