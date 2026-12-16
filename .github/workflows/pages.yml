@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-v2
   cancel-in-progress: false
 
 jobs:
@@ -20,17 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Bootstrap game page if missing
+      - name: Rebuild game page from repo artifact
         run: |
-          if [ ! -f index.html ]; then
-            curl -fsSL "https://aka.doubaocdn.com/s/heAmFzdMKR" -o index.html
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add index.html
-            git commit -m "chore: add game page"
-            git push
+          if [ ! -s index.html ]; then
+            base64 -d index.html.gz.b64 | gunzip > index.html
           fi
-          ls -la
+          ls -l index.html
+          head -c 60 index.html
 
       - uses: actions/configure-pages@v5
         with:
