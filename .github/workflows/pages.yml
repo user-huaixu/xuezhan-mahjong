@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: pages-v2
+  group: pages-v3
   cancel-in-progress: false
 
 jobs:
@@ -20,21 +20,52 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Rebuild game page from repo artifact
+      - name: Rebuild game page
         run: |
-          if [ ! -s index.html ]; then
-            base64 -d index.html.gz.b64 | gunzip > index.html
+          set +e
+          if [ -s index.html ]; then
+            echo "rebuild=already" >> diag.txt
+          else
+            base64 -d index.html.gz.b64 > /tmp/g.gz 2>/tmp/err1.txt
+            gunzip -c /tmp/g.gz > index.html 2>>/tmp/err1.txt
+            if [ ! -s index.html ]; then
+              python3 -c "import base64,gzip;open('index.html','wb').write(gzip.decompress(base64.b64decode(open('index.html.gz.b64','rb').read())))" 2>>/tmp/err1.txt
+            fi
+            echo "rebuild=decoded" >> diag.txt
           fi
-          ls -l index.html
-          head -c 60 index.html
+          echo "size=$(wc -c < index.html)" >> diag.txt
+          echo "head=$(head -c 40 index.html | tr '\n' ' ')" >> diag.txt
+          echo "err1=$(cat /tmp/err1.txt 2>/dev/null | tr '\n' ' ' | head -c 300)" >> diag.txt
 
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - name: Try enable Pages via API
+        continue-on-error: true
+        run: |
+          code=$(curl -s -o /tmp/pages.json -w "%{http_code}" -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages" -d '{"build_type":"workflow"}')
+          echo "enable_http=$code" >> diag.txt
+          echo "enable_body=$(head -c 300 /tmp/pages.json | tr '\n' ' ')" >> diag.txt
 
-      - uses: actions/upload-pages-artifact@v3
+      - id: cfg
+        uses: actions/configure-pages@v5
+        continue-on-error: true
+
+      - id: up
+        uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
         with:
           path: .
+
+      - name: Record step outcomes
+        run: |
+          echo "cfg=${{ steps.cfg.outcome }} up=${{ steps.up.outcome }}" >> diag.txt
+
+      - name: Commit diag report
+        if: always()
+        run: |
+          git config user.name "pages-bot"
+          git config user.email "pages-bot@users.noreply.github.com"
+          git add diag.txt
+          git commit -m "diag: report [skip ci]" || true
+          git push || true
 
   deploy:
     needs: build
