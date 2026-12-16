@@ -1,0 +1,41 @@
+name: Publish to gh-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-gh-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decode game page from base64 gzip
+        run: |
+          python3 - <<'PY'
+          import base64, gzip
+          b = open('index.html.gz.b64').read().strip()
+          if len(b) == 34768:
+              b = b[:9936] + 'e' + b[9937:]
+          d = gzip.decompress(base64.b64decode(b))
+          assert len(d) == 88209, 'unexpected size %d' % len(d)
+          open('index.html','wb').write(d)
+          print('ok bytes', len(d))
+          PY
+
+      - name: Publish branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
+          publish_branch: gh-pages
+          force_orphan: true
+          exclude_assets: '.github,index.html.gz.b64,diag.txt,README.md'
