@@ -1,0 +1,1619 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0a4530"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no"><title>四川麻将 · 血战到底（可约定规则）</title><style>:root{--felt:#0e5a3d;--felt2:#0a4530;--tile:#fffdf5;--gold:#e6c46a;--red:#d9503f;--txt:#e8efe9;--txt2:#9fb4a8;--line:rgba(230,196,106,.22)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#1b3a2e 0%,#0b1512 60%,#070d0b 100%);color:var(--txt);overflow:hidden}button{font-family:inherit;cursor:pointer;border:none;outline:none}.app{height:100vh;display:flex;flex-direction:column}.topbar{height:50px;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;background:rgba(9,20,16,.88);border-bottom:1px solid var(--line)}.brand{font-size:15.5px;font-weight:800;letter-spacing:1px;color:var(--gold);white-space:nowrap}.brand span{font-size:10.5px;color:var(--txt2);font-weight:500;margin-left:6px;letter-spacing:0}.badges{display:flex;gap:6px;align-items:center;flex:1;overflow:hidden}.badge{font-size:11px;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:var(--txt2);white-space:nowrap}.badge b{color:var(--gold);font-weight:700}.tools{display:flex;gap:8px}.tbtn{font-size:12px;padding:6px 11px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--txt);border:1px solid rgba(255,255,255,.1)}.tbtn:hover{background:rgba(255,255,255,.14)}.main{flex:1;display:flex;min-height:0}.board{flex:1;min-width:0;margin:8px;padding:8px;border-radius:14px;display:grid;gap:6px;grid-template-columns:184px minmax(0,1fr) 184px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "left pool right" "bottom bottom bottom";background:radial-gradient(900px 520px at 50% 42%,#14684a 0%,var(--felt) 45%,var(--felt2) 100%);box-shadow:inset 0 0 90px rgba(0,0,0,.45)}.seat{padding:6px 8px;border-radius:10px;background:rgba(4,20,14,.26);border:1px solid rgba(230,196,106,.1);min-width:0;transition:.2s}.seat.active{background:rgba(230,196,106,.14);border-color:rgba(230,196,106,.6);box-shadow:0 0 0 1px rgba(230,196,106,.25),0 0 20px rgba(230,196,106,.14)}.seat.p-top,.seat.p-left,.seat.p-right{background:transparent;border-color:transparent}.seat.p-top.active,.seat.p-left.active,.seat.p-right.active{background:transparent;border-color:transparent}.seat.active .pname,.seat.cur .pname{color:var(--gold)}.seat.active .pname::before,.seat.cur .pname::before{content:"▸ ";font-size:9px}.seat.cur .pmoney{color:var(--gold)}.p-top{grid-area:top;align-self:start;height:auto}.p-left{grid-area:left;display:flex;flex-direction:column;justify-content:center;align-self:center;height:auto}.p-right{grid-area:right;display:flex;flex-direction:column;justify-content:center;align-self:center;height:auto}.p-bottom{grid-area:bottom;background:rgba(4,20,14,.32)}.p-bottom.done .hand-wrap,.p-bottom.done .self-info{opacity:.55}.seat-head{display:flex;align-items:center;gap:5px;margin-bottom:4px;flex-wrap:wrap}.pname{font-size:12px;font-weight:700}.pmoney{font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}.pque{font-size:10px;padding:1px 5px;border-radius:9px;background:rgba(217,80,63,.2);color:#ffb9ae;border:1px solid rgba(217,80,63,.4)}.pdone{font-size:10px;padding:1px 5px;border-radius:9px;background:rgba(230,196,106,.2);color:var(--gold);border:1px solid rgba(230,196,106,.45)}.row{display:flex;gap:2px;flex-wrap:wrap;align-items:flex-end;min-height:0}.tile{position:relative;width:40px;height:54px;border-radius:6px;flex:0 0 auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;background:linear-gradient(180deg,#fffefa 0%,#f6f1de 62%,#e7dfc6 100%);border:1px solid #cfc7ac;border-bottom-width:3px;border-bottom-color:#b9b094;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#20302a;font-family:"Songti SC","SimSun","STSong",serif;font-weight:700;box-shadow:0 3px 6px rgba(0,0,0,.35);user-select:none;transition:transform .12s,box-shadow .12s}.tile .num{font-size:19px;line-height:1.02;letter-spacing:-1px}.tile .suit{font-size:11px;line-height:1;opacity:.9;letter-spacing:1px;font-weight:800}.tile.s{width:31px;height:42px}.tile.s .num{font-size:15px}.tile.s .suit{font-size:8px}.tile.xs{width:24px;height:33px;border-radius:4px;border-bottom-width:2px}.tile.xs .num{font-size:12px}.tile.xs .suit{font-size:7px;opacity:.75;letter-spacing:0}.tile.hong .num,.tile.hong .suit{color:#b8392c}.tile.lv .num,.tile.lv .suit{color:#1d6b43}.tile.lan .num,.tile.lan .suit{color:#22548f}.tile.back{background:linear-gradient(180deg,#1c6b4b 0%,#12503a 55%,#0d3f2d 100%);border:1px solid #0a3525;border-bottom:3px solid #072a1d;box-shadow:0 2px 4px rgba(0,0,0,.4)}.tile.back::after{content:"";position:absolute;inset:4px;border-radius:3px;border:1px solid rgba(230,196,106,.22);background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 3px,transparent 3px 6px)}.tile.clickable{cursor:pointer}.tile.clickable:hover{transform:translateY(-8px);box-shadow:0 9px 14px rgba(0,0,0,.45)}.tile.sel{transform:translateY(-14px);box-shadow:0 0 0 2px var(--gold),0 10px 16px rgba(0,0,0,.5)}.tile.hintable{box-shadow:0 0 0 2px rgba(230,196,106,.9),0 0 16px rgba(230,196,106,.55)}.tile.last{box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(230,196,106,.7)}.pool{grid-area:pool;display:grid;gap:10px;align-content:center;justify-content:center;grid-template-columns:minmax(150px,1fr) minmax(198px,236px) minmax(150px,1fr);grid-template-rows:auto auto auto;grid-template-areas:"rt rt rt" "rl pc rr";min-height:0}.river{display:flex;flex-wrap:wrap;gap:2px;min-height:0;position:relative;background:rgba(0,0,0,.13);border:1px solid rgba(255,255,255,.055);border-radius:9px;padding:15px 6px 6px;min-width:118px}.river::before{content:attr(data-label);position:absolute;top:2px;left:8px;font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,.3)}.river-top{grid-area:rt;justify-content:center;align-content:flex-start;width:min(100%,560px);justify-self:center}.river-inline{background:transparent;border:none;padding:2px 6px 0;min-height:34px;justify-content:center}.river-inline::before{display:none}.river-left{grid-area:rl;justify-content:flex-end;align-content:flex-start;width:172px;justify-self:end;align-self:start}.river-right{grid-area:rr;justify-content:flex-start;align-content:flex-start;width:172px;justify-self:start;align-self:start}.pool-center{grid-area:pc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.wall-badge{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cfe3d7;background:rgba(3,18,12,.5);border:1px solid rgba(230,196,106,.22);padding:5px 13px;border-radius:20px}.wall-badge b{font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}.turnbar{font-size:11.5px;color:#cfe3d7;opacity:.85}.last-area{display:flex;align-items:center;gap:7px;height:56px;font-size:11.5px;color:#bcd4c7}.hintbar{font-size:12px;color:#ffe6a8;min-height:16px;text-align:center;padding:2px 8px 0;width:100%}.self-info{display:flex;align-items:center;gap:9px;padding:0 2px 2px}.ting{font-size:11px;color:#9fe0b6;background:rgba(60,160,110,.16);border:1px solid rgba(90,190,140,.35);padding:2px 8px;border-radius:10px}.hand-wrap{display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:10px 0 4px;min-height:70px;flex-wrap:wrap}.actionbar{display:flex;gap:10px;justify-content:center;align-items:center;min-height:46px;padding:2px 0 2px}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.act{min-width:62px;padding:8px 17px;border-radius:10px;font-size:14.5px;font-weight:800;color:#231a05;background:linear-gradient(180deg,#f4d98d,#dcb455);box-shadow:0 3px 0 #9c7c2c,0 6px 12px rgba(0,0,0,.35)}.act:hover{filter:brightness(1.06)}.act:active{transform:translateY(2px);box-shadow:0 1px 0 #9c7c2c}.act.hu{background:linear-gradient(180deg,#ff9a7a,#e05339);color:#fff;box-shadow:0 3px 0 #8d2b18,0 6px 12px rgba(0,0,0,.35)}.act.pass{background:linear-gradient(180deg,#5c6f66,#3f5049);color:#e6efe9;box-shadow:0 3px 0 #26332d}.act.small{font-size:12.5px;padding:7px 13px;min-width:0}.act:disabled{opacity:.35;cursor:not-allowed}.side{width:238px;flex:0 0 auto;background:rgba(9,20,16,.9);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}.side-h{font-size:11.5px;color:var(--txt2);letter-spacing:1px;padding:10px 12px 5px;display:flex;justify-content:space-between}.score-list{padding:0 9px 6px}.score-row{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:7px;font-size:12px;margin-bottom:4px;background:rgba(255,255,255,.035)}.score-row.me{background:rgba(230,196,106,.12);border:1px solid rgba(230,196,106,.3)}.score-row .sname{display:flex;align-items:center;gap:5px;color:#d7e6dc}.score-row .sval{font-variant-numeric:tabular-nums;font-weight:700}.up{color:#7fd6a3}.down{color:#ff9382}.log{flex:1;overflow-y:auto;padding:2px 12px 12px;font-size:11px;line-height:1.6;color:#9fb4a8}.log div{margin-bottom:2px}.log .hl{color:var(--gold);font-weight:600}.log::-webkit-scrollbar{width:5px}.log::-webkit-scrollbar-thumb{background:rgba(230,196,106,.25);border-radius:3px}.overlay{position:fixed;inset:0;background:rgba(4,10,8,.86);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}.overlay.show{display:flex}.modal{width:min(1080px,97vw);max-height:94vh;overflow-y:auto;background:linear-gradient(180deg,#14241e,#0d1a16);border:1px solid rgba(230,196,106,.3);border-radius:16px;padding:20px 24px;box-shadow:0 30px 70px rgba(0,0,0,.6)}.modal::-webkit-scrollbar{width:8px}.modal::-webkit-scrollbar-thumb{background:rgba(230,196,106,.3);border-radius:4px}.modal h2{margin:0 0 3px;font-size:19px;color:var(--gold);letter-spacing:1px}.modal .sub{font-size:11.5px;color:var(--txt2);margin-bottom:14px}.modal h3{font-size:12.5px;color:#cfe3d7;margin:0 0 8px;letter-spacing:.5px;display:flex;align-items:center;gap:7px}.modal h3::before{content:"";width:3px;height:12px;background:var(--gold);border-radius:2px}.presets{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.preset{flex:1;min-width:190px;text-align:left;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);color:var(--txt)}.preset b{display:block;font-size:12.5px;margin-bottom:3px}.preset small{font-size:10.5px;color:var(--txt2);line-height:1.45;display:block}.preset.on{border-color:var(--gold);background:rgba(230,196,106,.12)}.cfg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cfg-card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:12px 13px}.field{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:12px;color:#d7e6dc}.field:last-child{border-bottom:none}.field .lbl{flex:1;min-width:88px}.field .lbl small{display:block;font-size:10px;color:var(--txt2);margin-top:1px;line-height:1.3}.seg{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}.seg button{font-size:11px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:#b8cbbf;border:1px solid rgba(255,255,255,.09);min-width:30px}.seg button.on{background:rgba(230,196,106,.9);color:#241b06;border-color:var(--gold);font-weight:700}.switch{width:40px;height:22px;border-radius:20px;background:rgba(255,255,255,.14);position:relative;flex:0 0 auto;transition:.18s}.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#c9d6ce;transition:.18s}.switch.on{background:rgba(230,196,106,.85)}.switch.on::after{left:21px;background:#241b06}.rules-table{width:100%;border-collapse:collapse;font-size:11.5px;color:#c9dbd0}.rules-table td{padding:4px 8px;border-bottom:1px solid rgba(255,255,255,.06)}.rules-table td:first-child{color:var(--gold);width:104px;white-space:nowrap}.startbtn{margin-top:16px;width:100%;padding:13px;border-radius:11px;font-size:15.5px;font-weight:800;letter-spacing:2px;background:linear-gradient(180deg,#f4d98d,#d2a944);color:#241b06;box-shadow:0 4px 0 #8e6f24}.startbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #8e6f24}.closebtn{float:right;background:rgba(255,255,255,.08);color:#cfe3d7;width:28px;height:28px;border-radius:50%;font-size:15px}.res-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.res-table th{font-size:10.5px;color:var(--txt2);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1)}.res-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,.06);color:#d7e6dc}.res-table tr.me td{background:rgba(230,196,106,.09)}.res-table .big{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}.tag{font-size:10px;padding:1px 5px;border-radius:7px;background:rgba(255,255,255,.08);color:#b8cbbf;margin-left:4px}.advice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 14px;border-radius:12px;background:rgba(230,196,106,.10);border:1px solid rgba(230,196,106,.45);animation:advIn .18s ease}.advice .atext{font-size:12.5px;color:#e9d9ac;letter-spacing:.2px}.advice .atext b{color:var(--gold);font-weight:700}.advice .atip{font-size:11px;color:#9fb4a8}@keyframes advIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.toast{position:fixed;left:50%;top:33%;transform:translate(-50%,-50%) scale(.96);z-index:60;padding:9px 20px;border-radius:12px;background:rgba(6,16,12,.9);border:1px solid rgba(230,196,106,.45);color:var(--gold);font-size:17px;font-weight:800;letter-spacing:2px;pointer-events:none;opacity:0;transition:opacity .16s,transform .16s}.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.toast.hu{color:#ffb2a0;border-color:rgba(217,80,63,.6);font-size:22px}.swapinfo{font-size:12px;color:#bcd4c7;white-space:nowrap}.swapinfo b{color:var(--gold);font-size:14px}.act.small{min-width:0;padding:7px 11px;font-size:12.5px}.suitbtn .n{font-size:10.5px;opacity:.7;font-weight:700}.suitbtn.dim{opacity:.42}.only-mobile{display:none}@media (max-width:860px){html,body{overflow-x:hidden;height:auto;min-height:100%;-webkit-text-size-adjust:100%}.app{height:auto;min-height:100vh;min-height:100dvh}.topbar{height:auto;min-height:44px;flex-wrap:wrap;padding:6px 9px;gap:6px;position:sticky;top:0;z-index:60;backdrop-filter:blur(6px)}.brand{font-size:14px}.brand span{display:none}.badges{order:4;width:100%;overflow-x:auto;gap:5px;padding-bottom:1px}.badge{font-size:10.5px;padding:2px 7px}.tools{margin-left:auto;gap:5px}.tbtn{font-size:11.5px;padding:5px 8px}.only-mobile{display:inline-block}.main{margin:0;flex:1 0 auto}.side{display:none}.side.open{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:62vh;z-index:80;background:#0b1a14;border-radius:14px 14px 0 0;border-left:none;border-top:1px solid rgba(230,196,106,.35);box-shadow:0 -12px 30px rgba(0,0,0,.6);overflow:auto;padding-bottom:calc(10px+env(safe-area-inset-bottom))}.board{margin:3px;padding:5px;gap:4px;overflow:visible;min-height:calc(100vh - 92px);min-height:calc(100dvh - 92px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(24px,1fr) auto;grid-template-areas:"top top" "left right" "pool pool" "bottom bottom"}.seat{padding:4px 6px;overflow:hidden}.p-left,.p-right{align-self:start;flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px}.p-left .seat-head,.p-right .seat-head{margin-bottom:0}.p-left .row,.p-right .row,.p-top .row{flex-wrap:wrap;justify-content:center;gap:0}.seat .tile.xs{width:18px;height:25px}.pool{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"rt" "rl" "rr" "pc";gap:4px;align-content:center;justify-content:stretch}.pool-center{display:flex;flex-direction:row;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:2px 0}.wall-badge{font-size:10.5px;padding:3px 10px}.wall-badge b{font-size:14px}.turnbar{font-size:11px}.river-left,.river-right{width:auto;justify-self:stretch;align-self:auto;min-width:0;justify-content:flex-start}.river{padding:15px 4px 3px;border-radius:7px;min-width:0}.river.empty{display:none}.p-bottom{position:sticky;bottom:0;z-index:50;background:#0c3527;border:1px solid rgba(230,196,106,.28);border-radius:10px 10px 0 0;box-shadow:0 -8px 22px rgba(0,0,0,.45);padding-bottom:calc(4px+env(safe-area-inset-bottom))}.hand-wrap{flex-wrap:nowrap;justify-content:center;gap:1px;max-width:100%;padding:8px 2px 3px;min-height:0;overflow-x:auto;-webkit-overflow-scrolling:touch}.hand-wrap .tile{width:31px;height:43px;border-radius:5px;border-bottom-width:2px}.hand-wrap .tile .num{font-size:14px}.hand-wrap .tile .suit{font-size:9px;letter-spacing:0}.self-info{font-size:11px;padding:0 2px}.hintbar{font-size:11px;min-height:0;padding:1px 6px 0;line-height:1.35}.actionbar{flex-wrap:wrap;gap:6px;min-height:40px;padding:2px 0 3px}.act{min-width:54px;padding:8px 12px;font-size:13.5px}.act.small{padding:7px 9px;font-size:12px}.swapinfo{font-size:11.5px}.advice{padding:5px 8px;gap:5px}.advice .atext{width:100%;text-align:center;font-size:11.5px}.advice .atip{font-size:10px}.modal{width:97vw!important;max-height:86vh;padding:16px 14px 14px}.modal h2{font-size:16px}.cfg-grid{grid-template-columns:1fr!important;gap:9px}.cfg-card{padding:10px}.rules-table td{font-size:11px;padding:3px 6px}.rules-table td:first-child{width:76px}.startbtn{position:sticky;bottom:-2px;z-index:5;margin-top:10px}.toast{font-size:15px;padding:8px 16px;top:26%}.toast.hu{font-size:18px}}@media (max-width:470px){.hand-wrap{flex-wrap:wrap;justify-content:center;gap:3px;padding:6px 2px 2px}.hand-wrap .tile{width:44px;height:58px}.hand-wrap .tile .num{font-size:20px}.hand-wrap .tile .suit{font-size:11px}.hand-wrap .tile.sel{transform:translateY(-8px)}.board{grid-template-rows:auto auto minmax(16px,1fr) auto}.actionbar .act{padding:8px 10px;font-size:13px;min-width:46px}}@media (hover:none){.tile.clickable:hover{transform:none;box-shadow:none}.tile.sel,.tile.sel:hover{transform:translateY(-9px)}.tbtn:hover{background:rgba(255,255,255,.07)}}@media (orientation:landscape) and (max-height:560px){html,body{height:auto;overflow-x:hidden;overflow-y:auto}.app{height:auto;min-height:100vh;min-height:100dvh}.topbar{min-height:32px;height:32px;padding:0 8px;gap:8px;flex-wrap:nowrap;position:relative;overflow:hidden}.brand{font-size:12.5px;flex:0 0 auto}.brand span{display:none}@media (max-width:719px){.brand{display:none}.tools .tbtn{padding:3px 5px}}.badges{order:0;width:auto;flex:1;overflow-x:auto;gap:4px}.badge{font-size:9.5px;padding:1px 6px}.tools{gap:4px;margin-left:0}.tbtn{font-size:10.5px;padding:3px 7px}.main{margin:0;min-height:0}.side{display:none}.board{margin:2px;padding:3px;gap:3px;overflow:visible;min-height:calc(100dvh - 36px);grid-template-columns:132px minmax(0,1fr) 132px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "left pool right" "bottom bottom bottom"}.seat{padding:2px 5px}.p-top{align-self:start}.p-left{grid-area:left;flex-direction:column;justify-content:center;align-self:center;flex-wrap:nowrap}.p-right{grid-area:right;flex-direction:column;justify-content:center;align-self:center;flex-wrap:nowrap}.p-left,.p-right{background:rgba(8,44,32,.94);border:1px solid rgba(212,175,55,.16);border-radius:7px;z-index:3}.p-left .seat-head,.p-right .seat-head{margin-bottom:2px}.seat .tile.xs{width:15px;height:21px}.pname{font-size:11px}.pmoney{font-size:10px}.pque,.pdone{font-size:9px}.pool{grid-template-columns:minmax(96px,1fr) minmax(126px,160px) minmax(96px,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"rt rt rt" "rl pc rr";gap:3px;align-content:center;justify-content:stretch}.pool-center{display:flex;flex-direction:column;gap:5px}.wall-badge{font-size:9.5px;padding:2px 8px}.wall-badge b{font-size:13px}.turnbar{font-size:10.5px}.river{padding:13px 3px 2px;border-radius:6px;min-width:0}.river-left,.river-right{width:auto;justify-self:stretch;justify-content:flex-start}.p-bottom{position:relative;background:rgba(4,20,14,.34);border:1px solid rgba(230,196,106,.1);border-radius:9px;box-shadow:none;padding:1px 4px 2px}.self-info{font-size:10px;padding:0;gap:5px;line-height:1.3}.hand-wrap{flex-wrap:nowrap;justify-content:center;gap:1px;padding:4px 0 1px;min-height:0;overflow-x:auto}.hand-wrap .tile{width:30px;height:41px;border-radius:4px;border-bottom-width:2px}.hand-wrap .tile .num{font-size:15px}.hand-wrap .tile .suit{font-size:8.5px}.river-inline{min-height:0;max-height:24px;overflow:hidden;padding:0}.self-info{gap:6px}.hand-wrap .tile.sel{transform:translateY(-8px)}.hintbar{display:none}.actionbar{min-height:32px;padding:0 0 1px;gap:6px;flex-wrap:nowrap}.act{min-width:48px;padding:6px 12px;font-size:12.5px}.act.small{padding:6px 10px;font-size:11.5px}.swapinfo{font-size:11px}.advice{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:3px;z-index:45;background:rgba(10,30,22,.97);box-shadow:0 8px 20px rgba(0,0,0,.55);padding:5px 10px;gap:7px;flex-wrap:nowrap;width:max-content;max-width:96vw}.advice .atext{width:auto;text-align:left;font-size:11.5px}.advice .atip{font-size:10px}.modal{width:min(720px,96vw)!important;max-height:92vh;padding:14px 16px}.modal h2{font-size:15px}.cfg-grid{grid-template-columns:repeat(3,1fr)!important;gap:10px}.cfg-card{padding:9px}.rules-table td{font-size:10.5px;padding:2px 6px}.toast{top:34%;font-size:16px;padding:7px 16px}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/icon.svg"><style>@media (display-mode:standalone){.topbar{padding-top:env(safe-area-inset-top)}.p-bottom{padding-bottom:calc(env(safe-area-inset-bottom)+4px)}}</style></head><body><div class="app"><header class="topbar"><div class="brand">血战到底<span>四川麻将 · 单机版</span></div><div class="badges" id="badges"></div><div class="tools"><button class="tbtn only-mobile" id="btn-side">战绩</button><button class="tbtn" id="btn-rules">规则说明</button><button class="tbtn" id="btn-config">本局约定</button><button class="tbtn" id="btn-restart">重新开局</button></div></header><div class="main"><div class="board"><div class="seat p-top" id="seat-2"></div><div class="seat p-left" id="seat-3"></div><div class="seat p-right" id="seat-1"></div><div class="pool"><div class="river river-top" id="river-2"></div><div class="river river-left" id="river-3"></div><div class="river river-right" id="river-1"></div><div class="pool-center"><div class="wall-badge">牌墙 <b id="wall-left">0</b> 张</div><div class="turnbar" id="turnbar">准备中…</div><div class="last-area" id="last-area"></div></div></div><div class="seat p-bottom" id="seat-0"></div></div><aside class="side"><div class="side-h"><span>本局战绩</span><span id="round-label">第 1 局</span></div><div class="score-list" id="score-list"></div><div class="side-h"><span>战报</span></div><div class="log" id="log"></div></aside></div></div><!-- ===== 开局约定 ===== --><div class="overlay show" id="ov-config"><div class="modal"><h2>开局约定</h2><div class="sub">把线下开桌前那几句话都做成了开关。起始金额固定 100 元，无上下限，输超了就记负分。</div><div class="presets" id="presets"></div><div class="cfg-grid"><section class="cfg-card"><h3>番与钱</h3><div class="field"><div class="lbl">底分（元）<small>1 番 = 底分 × 2^(番−1)</small></div><div class="seg" data-key="base"><button data-v="1">1</button><button data-v="2">2</button><button data-v="5">5</button><button data-v="10">10</button></div></div><div class="field"><div class="lbl">封顶番数<small>超出按封顶算</small></div><div class="seg" data-key="capFan"><button data-v="0">无</button><button data-v="3">3番</button><button data-v="4">4番</button><button data-v="5">5番</button><button data-v="6">6番</button></div></div><div class="field"><div class="lbl">暗杠<small>其余每家各付</small></div><div class="seg" data-key="angangScore"><button data-v="1">1分</button><button data-v="2">2分</button><button data-v="3">3分</button></div></div><div class="field"><div class="lbl">弯杠/巴杠<small>碰后补第四张</small></div><div class="seg" data-key="bugangScore"><button data-v="1">1分</button><button data-v="2">2分</button><button data-v="3">3分</button></div></div><div class="field"><div class="lbl">直杠/点杠<small>只由放杠那家付</small></div><div class="seg" data-key="zhigangScore"><button data-v="1">1分</button><button data-v="2">2分</button><button data-v="3">3分</button></div></div><div class="field"><div class="lbl">自摸加底<small>每家多付一份底分</small></div><div class="switch" data-key="zimoAddBase"></div></div></section><section class="cfg-card"><h3>流程约定</h3><div class="field"><div class="lbl">换三张<small>开局互换三张同花色</small></div><div class="switch" data-key="swap3"></div></div><div class="field"><div class="lbl">换牌方向</div><div class="seg" data-key="swapDir"><button data-v="next">下家</button><button data-v="prev">上家</button><button data-v="opposite">对家</button><button data-v="random">随机</button></div></div><div class="field"><div class="lbl">定缺<small>缺门不清完不能胡</small></div><div class="switch" data-key="needQue"></div></div><div class="field"><div class="lbl">血战到底<small>胡了不下桌，打到剩一家</small></div><div class="switch" data-key="xuezhan"></div></div><div class="field"><div class="lbl">一炮多响<small>多家同时可胡同一张</small></div><div class="switch" data-key="multipleHu"></div></div><div class="field"><div class="lbl">查大叫<small>荒庄时未听牌赔听牌</small></div><div class="switch" data-key="chaDaJiao"></div></div><div class="field"><div class="lbl">查花猪<small>留缺门牌按封顶赔</small></div><div class="switch" data-key="huaZhu"></div></div></section><section class="cfg-card"><h3>杠与番</h3><div class="field"><div class="lbl">根加番<small>四张同牌算一根，每根 +1 番</small></div><div class="switch" data-key="genFan"></div></div><div class="field"><div class="lbl">杠上花/杠上炮加番</div><div class="switch" data-key="gangFan"></div></div><div class="field"><div class="lbl">抢杠胡加番</div><div class="switch" data-key="qiangGangFan"></div></div><div class="field"><div class="lbl">海底捞月加番</div><div class="switch" data-key="haidiFan"></div></div><div class="field"><div class="lbl">自摸加番<small>自摸额外 +1 番</small></div><div class="switch" data-key="zimoFan"></div></div><div class="field"><div class="lbl">天胡 / 地胡</div><div class="switch" data-key="diHu"></div></div><div class="field"><div class="lbl">AI 出牌速度</div><div class="seg" data-key="aiSpeed"><button data-v="800">慢</button><button data-v="550">正常</button><button data-v="280">快</button></div></div></section></div><button class="startbtn" id="btn-start">开 始 摸 牌</button></div></div><!-- ===== 规则 ===== --><div class="overlay" id="ov-rules"><div class="modal" style="width:min(720px,95vw)"><button class="closebtn" data-close="ov-rules">×</button><h2>番型与结算</h2><div class="sub">108 张牌（万筒条各 1−9，无字牌花牌）。番型取最高一项，附加番累加，最后按封顶计算。</div><table class="rules-table" id="rules-table"></table><h3 style="margin-top:14px">怎么算钱</h3><table class="rules-table"><tr><td>单家赔付</td><td>底分 × 2^(总番数 − 1)，超过封顶按封顶算</td></tr><tr><td>自摸</td><td>其余未胡的每家各付一份（开了自摸加底再多付一份底分）</td></tr><tr><td>点炮</td><td>放炮那一家付全额，其他家不付</td></tr><tr><td>杠分</td><td>暗杠、弯杠由其余每家付；直杠由放杠者付，与胡牌分开结算</td></tr><tr><td>荒庄</td><td>查大叫：未听牌者按听牌者的最大番赔付；查花猪：留缺门牌者按封顶赔每家</td></tr></table><h3 style="margin-top:14px">操作</h3><table class="rules-table"><tr><td>出牌</td><td>轮到你时直接点手牌打出；点「提示」会给一张推荐牌</td></tr><tr><td>碰/杠/胡</td><td>别人出牌后中下方弹出按钮，不想要点「过」</td></tr><tr><td>定缺</td><td>定缺的花色必须先清完，手里还有缺门牌时不能胡</td></tr><tr><td>连打</td><td>一局结束后「下一局」沿用余额继续，余额可负</td></tr></table></div></div><!-- ===== 结算 ===== --><div class="overlay" id="ov-result"><div class="modal" style="width:min(700px,95vw)" id="result-modal"></div></div><div class="toast" id="toast"></div><script>
+(function (global) {
+'use strict';
+var SUITS = ['万', '筒', '条'];
+var RANKS = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+function suitOf(t) { return (t / 9) | 0; }
+function rankOf(t) { return (t % 9) + 1; }
+function tileName(t) { return RANKS[rankOf(t) - 1] + SUITS[suitOf(t)]; }
+function tileShort(t) { return rankOf(t) + SUITS[suitOf(t)]; }
+function emptyCounts() { var a = new Array(27); for (var i = 0; i < 27; i++) a[i] = 0; return a; }
+function sumCounts(c) { var s = 0; for (var i = 0; i < 27; i++) s += c[i]; return s; }
+function countsToTiles(c) {
+var out = [];
+for (var i = 0; i < 27; i++) for (var k = 0; k < c[i]; k++) out.push(i);
+return out;
+}
+function copyCounts(c) { return c.slice(); }
+function buildWall() {
+var w = [];
+for (var i = 0; i < 27; i++) for (var k = 0; k < 4; k++) w.push(i);
+for (var j = w.length - 1; j > 0; j--) {
+var r = (Math.random() * (j + 1)) | 0;
+var tmp = w[j]; w[j] = w[r]; w[r] = tmp;
+}
+return w;
+}
+// 剩余牌 counts 是否全部能拆成 need 组面子（刻/顺）
+function canMeldAll(counts, need) {
+var i = -1;
+for (var k = 0; k < 27; k++) if (counts[k] > 0) { i = k; break; }
+if (i === -1) return need === 0;
+if (need === 0) return false;
+if (counts[i] >= 3) {
+counts[i] -= 3;
+var ok = canMeldAll(counts, need - 1);
+counts[i] += 3;
+if (ok) return true;
+}
+var r = i % 9;
+if (r <= 6 && counts[i + 1] > 0 && counts[i + 2] > 0) {
+counts[i]--; counts[i + 1]--; counts[i + 2]--;
+var ok2 = canMeldAll(counts, need - 1);
+counts[i]++; counts[i + 1]++; counts[i + 2]++;
+if (ok2) return true;
+}
+return false;
+}
+function isSevenPairs(counts) {
+var total = 0;
+for (var i = 0; i < 27; i++) {
+if (counts[i] % 2 !== 0) return false;
+total += counts[i];
+}
+return total === 14;
+}
+// counts 为全部暗手（含刚摸/刚吃碰的那张），meldsOut 为已亮出的面子数
+function isWinningCounts(counts, meldsOut) {
+meldsOut = meldsOut || 0;
+var total = sumCounts(counts);
+if (total !== 14 - meldsOut * 3) return false;
+if (meldsOut === 0 && isSevenPairs(counts)) return true;
+for (var p = 0; p < 27; p++) {
+if (counts[p] >= 2) {
+counts[p] -= 2;
+var ok = canMeldAll(counts, 4 - meldsOut);
+counts[p] += 2;
+if (ok) return true;
+}
+}
+return false;
+}
+// 列出手上（暗手 + 已亮面子）所有能胡的牌
+function winningWaits(counts, meldsOut, queSuit) {
+var out = [];
+for (var i = 0; i < 27; i++) {
+if (counts[i] >= 4) continue;
+if (queSuit >= 0 && suitOf(i) === queSuit) continue;
+if (queSuit >= 0) {
+var bad = false;
+for (var k = 0; k < 27; k++) if (counts[k] > 0 && suitOf(k) === queSuit) bad = true;
+if (bad) continue;
+}
+counts[i]++;
+if (isWinningCounts(counts, meldsOut)) out.push(i);
+counts[i]--;
+}
+return out;
+}
+function isTing(counts, meldsOut, queSuit) {
+return winningWaits(counts, meldsOut, queSuit).length > 0;
+}
+function meldDecompose(counts, need, acc, out) {
+if (out.length >= 60) return;
+var i = -1;
+for (var k = 0; k < 27; k++) if (counts[k] > 0) { i = k; break; }
+if (i === -1) { if (need === 0) out.push(acc.slice()); return; }
+if (need === 0) return;
+if (counts[i] >= 3) {
+counts[i] -= 3; acc.push({ type: 'pung', tile: i });
+meldDecompose(counts, need - 1, acc, out);
+acc.pop(); counts[i] += 3;
+}
+var r = i % 9;
+if (r <= 6 && counts[i + 1] > 0 && counts[i + 2] > 0) {
+counts[i]--; counts[i + 1]--; counts[i + 2]--; acc.push({ type: 'chow', tile: i });
+meldDecompose(counts, need - 1, acc, out);
+acc.pop(); counts[i]++; counts[i + 1]++; counts[i + 2]++;
+}
+}
+function allDecompositions(counts, meldsOut) {
+var res = [];
+for (var p = 0; p < 27; p++) {
+if (counts[p] >= 2) {
+counts[p] -= 2;
+var out = [];
+meldDecompose(counts, 4 - meldsOut, [], out);
+counts[p] += 2;
+for (var i = 0; i < out.length; i++) res.push({ pair: p, melds: out[i] });
+if (res.length > 120) break;
+}
+}
+return res;
+}
+var PATTERN_TABLE = [
+{ key: 'pinghu', name: '平胡', fan: 1 },
+{ key: 'duidui', name: '对对胡', fan: 2 },
+{ key: 'qidui', name: '七对', fan: 3 },
+{ key: 'qingyise', name: '清一色', fan: 3 },
+{ key: 'qingdui', name: '清对', fan: 4 },
+{ key: 'longqidui', name: '龙七对', fan: 4 },
+{ key: 'jiangdui', name: '将对', fan: 4 },
+{ key: 'qingqidui', name: '清七对', fan: 5 },
+{ key: 'qinglongqidui', name: '清龙七对', fan: 6 },
+{ key: 'jingoudiao', name: '金钩钓', fan: 3 },
+{ key: 'qingjingou', name: '清金钩钓', fan: 4 }
+];
+function fanOf(key) { for (var i = 0; i < PATTERN_TABLE.length; i++) if (PATTERN_TABLE[i].key === key) return PATTERN_TABLE[i].fan; return 1; }
+function nameOf(key) { for (var i = 0; i < PATTERN_TABLE.length; i++) if (PATTERN_TABLE[i].key === key) return PATTERN_TABLE[i].name; return '平胡'; }
+function evaluateWin(counts, melds, winTile, ctx) {
+ctx = ctx || {};
+var cfg = ctx.config || DEFAULT_CONFIG;
+var meldsOut = melds.length;
+// 全牌统计（用于根、清一色）
+var total = new Array(27).fill(0);
+for (var i = 0; i < 27; i++) total[i] += counts[i];
+for (var m = 0; m < melds.length; m++) {
+var mm = melds[m];
+if (mm.type === 'chow') { total[mm.tile]++; total[mm.tile + 1]++; total[mm.tile + 2]++; }
+else if (mm.type === 'kong' || mm.type === 'ankong') total[mm.tile] += 4;
+else total[mm.tile] += 3;
+}
+var suitSeen = {}, suitCount = 0, pureSuit = -1;
+for (var t = 0; t < 27; t++) {
+if (total[t] > 0) { var s = suitOf(t); if (!suitSeen[s]) { suitSeen[s] = 1; suitCount++; pureSuit = s; } }
+}
+var isPure = suitCount === 1;
+var best = { key: 'pinghu', fan: 1 };
+function better(key) { var f = fanOf(key); if (f > best.fan) best = { key: key, fan: f }; }
+// 七对系列（必须门清无亮牌）
+if (meldsOut === 0 && isSevenPairs(counts)) {
+var hasQuad = false;
+for (var q = 0; q < 27; q++) if (counts[q] === 4) hasQuad = true;
+if (hasQuad) better(isPure ? 'qinglongqidui' : 'longqidui');
+else better(isPure ? 'qingqidui' : 'qidui');
+}
+var decs = allDecompositions(counts, meldsOut);
+for (var d = 0; d < decs.length; d++) {
+var dec = decs[d];
+var allPungsHand = dec.melds.every(function (x) { return x.type === 'pung'; });
+var allPungsOut = melds.every(function (x) { return x.type !== 'chow'; });
+var allPungs = allPungsHand && allPungsOut;
+var jingou = (meldsOut === 4 && sumCounts(counts) === 2);
+if (jingou) better(isPure ? 'qingjingou' : 'jingoudiao');
+if (allPungs) {
+var isJiang = true;
+for (var z = 0; z < 27; z++) {
+if (total[z] > 0) { var rr = rankOf(z); if (rr !== 2 && rr !== 5 && rr !== 8) isJiang = false; }
+}
+if (isJiang) better('jiangdui');
+better(isPure ? 'qingdui' : 'duidui');
+} else {
+better(isPure ? 'qingyise' : 'pinghu');
+}
+}
+var patternName = nameOf(best.key);
+var fan = best.fan;
+var extras = [];
+// 根：任意四张同牌算一根（杠也算）
+if (cfg.genFan) {
+var roots = 0;
+for (var g = 0; g < 27; g++) if (total[g] === 4) roots++;
+if (roots > 0) { fan += roots; extras.push('根×' + roots); }
+}
+if (ctx.selfDraw && cfg.zimoFan) { fan += 1; extras.push('自摸'); }
+if (ctx.gangFlower && cfg.gangFan) { fan += 1; extras.push('杠上花'); }
+if (ctx.gangPao && cfg.gangFan) { fan += 1; extras.push('杠上炮'); }
+if (ctx.qiangGang && cfg.qiangGangFan) { fan += 1; extras.push('抢杠胡'); }
+if (ctx.haidi && cfg.haidiFan) { fan += 1; extras.push('海底捞月'); }
+if (ctx.tianhu && cfg.diHu) { fan = Math.max(fan, 8); patternName = '天胡'; }
+if (ctx.dihu && cfg.diHu) { fan = Math.max(fan, 8); patternName = '地胡'; }
+var cap = cfg.capFan > 0 ? cfg.capFan : 0;
+var finalFan = cap > 0 ? Math.min(fan, cap) : fan;
+var mult = Math.pow(2, finalFan - 1);
+var score = cfg.base * mult;
+return {
+pattern: patternName, patternKey: best.key, baseFan: best.fan,
+fan: fan, finalFan: finalFan, capped: fan > finalFan,
+mult: mult, score: score, extras: extras, isPure: isPure
+};
+}
+var DEFAULT_CONFIG = {
+base: 1,            // 底分（元/分）
+capFan: 4,          // 封顶番数，0 = 不封顶
+swap3: true,        // 换三张
+swapDir: 'random',  // 换三张方向 next/prev/opposite/random
+needQue: true,      // 定缺
+xuezhan: true,      // 血战到底（打到只剩一家）
+multipleHu: true,   // 一炮多响
+genFan: true,       // 根加番
+gangFan: true,      // 杠上花/杠上炮加番
+qiangGangFan: true, // 抢杠胡加番
+haidiFan: true,     // 海底加番
+zimoFan: false,     // 自摸加番
+zimoAddBase: true,  // 自摸加底（每家多付一份底分）
+diHu: true,         // 天胡/地胡
+angangScore: 2,     // 暗杠：每家付几分（底分倍数）
+bugangScore: 1,     // 弯杠（巴杠）：每家付几分
+zhigangScore: 3,    // 直杠（点杠）：放杠者付几分
+chaDaJiao: true,    // 查大叫
+huaZhu: true,       // 查花猪
+moneyStart: 100,    // 起始金额
+aiSpeed: 550
+};
+var PRESETS = {
+chengdu: {
+label: '成都血战（默认）',
+cfg: { base: 1, capFan: 4, swap3: true, swapDir: 'random', needQue: true, xuezhan: true, multipleHu: true, genFan: true, gangFan: true, qiangGangFan: true, haidiFan: true, zimoFan: false, zimoAddBase: true, diHu: true, angangScore: 2, bugangScore: 1, zhigangScore: 3, chaDaJiao: true, huaZhu: true }
+},
+xueliu: {
+label: '血流成河（杠加番·不封顶）',
+cfg: { base: 1, capFan: 0, swap3: true, swapDir: 'random', needQue: true, xuezhan: true, multipleHu: true, genFan: true, gangFan: true, qiangGangFan: true, haidiFan: true, zimoFan: true, zimoAddBase: false, diHu: true, angangScore: 2, bugangScore: 1, zhigangScore: 3, chaDaJiao: false, huaZhu: true }
+},
+tuidaohu: {
+label: '推倒胡（简单·不换三张）',
+cfg: { base: 1, capFan: 3, swap3: false, needQue: false, xuezhan: false, multipleHu: false, genFan: true, gangFan: true, qiangGangFan: true, haidiFan: true, zimoFan: false, zimoAddBase: true, diHu: true, angangScore: 2, bugangScore: 1, zhigangScore: 3, chaDaJiao: false, huaZhu: false }
+},
+dabian: {
+label: '大比分（底 5 元·封顶 5 番）',
+cfg: { base: 5, capFan: 5, swap3: true, swapDir: 'random', needQue: true, xuezhan: true, multipleHu: true, genFan: true, gangFan: true, qiangGangFan: true, haidiFan: true, zimoFan: true, zimoAddBase: true, diHu: true, angangScore: 2, bugangScore: 1, zhigangScore: 3, chaDaJiao: true, huaZhu: true }
+}
+};
+// 返回还需要几张才能听牌：0=已听牌，-1=已胡（仅 14 张牌时可能出现）
+function shanten(counts0, meldsOut, queSuit) {
+var c = counts0.slice(), i;
+if (queSuit >= 0) {
+for (i = 0; i < 27; i++) if (suitOf(i) === queSuit) c[i] = 0;
+}
+var best = 99;
+// 七对（不能有副露）
+if (!meldsOut) {
+var pairs = 0, kinds = 0;
+for (i = 0; i < 27; i++) { pairs += (c[i] >> 1); if (c[i] > 0) kinds++; }
+var sh7 = 6 - pairs + Math.max(0, 7 - kinds);
+if (sh7 < best) best = sh7;
+}
+// 常规型 4 面子 + 1 将
+var work = c.slice();
+function dfs(idx, m, t, p) {
+if (idx >= 27) {
+var mm = m + (meldsOut || 0);
+var tt = Math.min(t, Math.max(0, 4 - mm));
+var sh = 8 - 2 * mm - tt - p;
+if (sh < best) best = sh;
+return;
+}
+if (work[idx] === 0) { dfs(idx + 1, m, t, p); return; }
+var r = idx % 9;
+if (work[idx] >= 3) {
+work[idx] -= 3; dfs(idx, m + 1, t, p); work[idx] += 3;
+}
+if (r <= 6 && work[idx + 1] > 0 && work[idx + 2] > 0) {
+work[idx]--; work[idx + 1]--; work[idx + 2]--;
+dfs(idx, m + 1, t, p);
+work[idx]++; work[idx + 1]++; work[idx + 2]++;
+}
+if (work[idx] >= 2) {
+work[idx] -= 2;
+if (!p) dfs(idx, m, t, 1);
+dfs(idx, m, t + 1, p);
+work[idx] += 2;
+}
+if (r <= 7 && work[idx + 1] > 0) {
+work[idx]--; work[idx + 1]--; dfs(idx, m, t + 1, p); work[idx]++; work[idx + 1]++;
+}
+if (r <= 6 && work[idx + 2] > 0) {
+work[idx]--; work[idx + 2]--; dfs(idx, m, t + 1, p); work[idx]++; work[idx + 2]++;
+}
+work[idx]--; dfs(idx, m, t, p); work[idx]++;
+}
+dfs(0, 0, 0, 0);
+return best;
+}
+// 有效进张总数（能减少向听数的牌，按剩余张数累加）
+function ukeire(counts, meldsOut, queSuit, seen) {
+var base = shanten(counts, meldsOut, queSuit);
+var total = 0, tiles = [];
+var c = counts.slice();
+for (var t = 0; t < 27; t++) {
+if (queSuit >= 0 && suitOf(t) === queSuit) continue;
+var used = c[t] + ((seen && seen[t]) || 0);
+var left = 4 - used;
+if (left <= 0) continue;
+c[t]++;
+var s = shanten(c, meldsOut, queSuit);
+c[t]--;
+if (s < base) { total += left; tiles.push(t); }
+}
+return { total: total, tiles: tiles, base: base };
+}
+function makePlayer(i, name, isHuman, money) {
+return {
+idx: i, name: name, isHuman: !!isHuman,
+counts: emptyCounts(), melds: [], discards: [],
+que: -1, queDone: false,
+done: false, huInfo: null,
+money: money || 0, delta: 0,
+drawn: -1, lastDraw: -1,
+ting: false, tingTiles: [],
+swapPick: null
+};
+}
+global.MJ = {
+SUITS: SUITS, RANKS: RANKS,
+suitOf: suitOf, rankOf: rankOf, tileName: tileName, tileShort: tileShort,
+emptyCounts: emptyCounts, sumCounts: sumCounts, countsToTiles: countsToTiles, copyCounts: copyCounts,
+buildWall: buildWall,
+canMeldAll: canMeldAll, isSevenPairs: isSevenPairs, isWinningCounts: isWinningCounts,
+winningWaits: winningWaits, isTing: isTing,
+shanten: shanten, ukeire: ukeire,
+allDecompositions: allDecompositions,
+evaluateWin: evaluateWin,
+PATTERN_TABLE: PATTERN_TABLE, fanOf: fanOf, nameOf: nameOf,
+DEFAULT_CONFIG: DEFAULT_CONFIG, PRESETS: PRESETS,
+makePlayer: makePlayer
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = global.MJ;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+(function (global) {
+'use strict';
+var M = global.MJ;
+function cloneCfg(c) { var o = {}; for (var k in c) o[k] = c[k]; return o; }
+function Game(opts) {
+this.cfg = cloneCfg(opts.config || M.DEFAULT_CONFIG);
+this.io = opts.io;
+this.names = opts.names || ['你', '下家', '对家', '上家'];
+this.dealer = opts.dealer != null ? opts.dealer : (Math.random() * 4) | 0;
+this.roundNo = opts.roundNo || 1;
+this.startMoney = opts.startMoney != null ? opts.startMoney : this.cfg.moneyStart;
+this.players = [];
+for (var i = 0; i < 4; i++) {
+var p = M.makePlayer(i, this.names[i], i === 0, this.startMoney);
+if (opts.money && opts.money[i] != null) p.money = opts.money[i];
+p.moneyStart = p.money;
+this.players.push(p);
+}
+this.wall = [];
+this.pos = 0;
+this.tail = 0;
+this.over = false;
+this.result = null;
+this.turn = -1;
+this.lastDiscard = null;
+this.discardCount = 0;
+this.gangFlag = [false, false, false, false];
+this.swapDir = null;
+this.logs = [];
+this.pendingAsk = null;
+}
+Game.prototype.log = function (txt, cls) {
+this.logs.push({ t: txt, cls: cls || '' });
+if (this.io && this.io.log) this.io.log(txt, cls);
+};
+Game.prototype.remaining = function () { return this.tail - this.pos + 1; };
+Game.prototype.drawFront = function () {
+if (this.pos > this.tail) return -1;
+return this.wall[this.pos++];
+};
+Game.prototype.drawBack = function () {
+if (this.pos > this.tail) return -1;
+return this.wall[this.tail--];
+};
+Game.prototype.nextAlive = function (i) {
+for (var k = 1; k <= 4; k++) {
+var j = (i + k) % 4;
+if (!this.players[j].done) return j;
+}
+return i;
+};
+Game.prototype.aliveCount = function () {
+var n = 0;
+for (var i = 0; i < 4; i++) if (!this.players[i].done) n++;
+return n;
+};
+Game.prototype.deal = function () {
+this.wall = M.buildWall();
+this.pos = 0;
+this.tail = this.wall.length - 1;
+for (var r = 0; r < 13; r++) {
+for (var k = 0; k < 4; k++) {
+var idx = (this.dealer + k) % 4;
+var t = this.drawFront();
+this.players[idx].counts[t]++;
+}
+}
+var t2 = this.drawFront();
+this.players[this.dealer].counts[t2]++;
+this.players[this.dealer].lastDraw = t2;
+this.log('开局：庄家 ' + this.players[this.dealer].name + '，牌墙 ' + this.remaining() + ' 张');
+};
+Game.prototype.pickSwapSuit = function (p, suit) {
+var arr = [];
+for (var t = suit * 9; t < suit * 9 + 9; t++) for (var k = 0; k < p.counts[t]; k++) arr.push(t);
+// 优先丢掉孤张与幺九
+arr.sort(function (a, b) {
+var ra = M.rankOf(a), rb = M.rankOf(b);
+var ea = (ra === 1 || ra === 9) ? 0 : 1;
+var eb = (rb === 1 || rb === 9) ? 0 : 1;
+if (p.counts[a] !== p.counts[b]) return p.counts[a] - p.counts[b];
+return ea - eb;
+});
+return arr.slice(0, 3);
+};
+Game.prototype.pickSwapAI = function (p) {
+var bySuit = [[], [], []];
+for (var t = 0; t < 27; t++) for (var k = 0; k < p.counts[t]; k++) bySuit[M.suitOf(t)].push(t);
+var best = -1, bestLen = 99;
+for (var s = 0; s < 3; s++) {
+if (bySuit[s].length >= 3 && bySuit[s].length < bestLen) { bestLen = bySuit[s].length; best = s; }
+}
+if (best < 0) best = 0;
+return this.pickSwapSuit(p, best);
+};
+Game.prototype.swapPhase = async function () {
+var self = this;
+var picks = [];
+for (var i = 0; i < 4; i++) {
+if (this.players[i].isHuman) {
+this.io.phase('swap', this.players[i]);
+var sel = await this.io.askSwap(this.players[i]);
+picks[i] = sel;
+} else {
+picks[i] = this.pickSwapAI(this.players[i]);
+}
+}
+var dir = this.cfg.swapDir;
+if (dir === 'random') dir = ['next', 'prev', 'opposite'][(Math.random() * 3) | 0];
+this.swapDir = dir;
+var offset = dir === 'next' ? 1 : dir === 'prev' ? 3 : 2;
+var dirName = dir === 'next' ? '下家（顺时针）' : dir === 'prev' ? '上家（逆时针）' : '对家';
+// 先全部移除
+for (var a = 0; a < 4; a++) {
+for (var k = 0; k < 3; k++) this.players[a].counts[picks[a][k]]--;
+}
+// 再全部加入（同时交换）
+for (var b = 0; b < 4; b++) {
+var to = (b + offset) % 4;
+for (var k2 = 0; k2 < 3; k2++) this.players[to].counts[picks[b][k2]]++;
+}
+for (var c = 0; c < 4; c++) this.players[c].swapPick = picks[c];
+this.log('换三张：方向 → ' + dirName);
+this.io.phase('idle');
+this.io.update();
+await this.io.sleep(500);
+};
+Game.prototype.pickQueAI = function (p) {
+var cnt = [0, 0, 0];
+for (var t = 0; t < 27; t++) cnt[M.suitOf(t)] += p.counts[t];
+var best = 0;
+for (var s = 1; s < 3; s++) if (cnt[s] < cnt[best]) best = s;
+return best;
+};
+Game.prototype.quePhase = async function () {
+for (var i = 0; i < 4; i++) {
+var p = this.players[i];
+if (p.isHuman) {
+this.io.phase('que', p);
+p.que = await this.io.askQue(p);
+} else {
+p.que = this.pickQueAI(p);
+}
+this.log(p.name + ' 定缺：' + M.SUITS[p.que]);
+}
+this.io.phase('idle');
+this.io.update();
+await this.io.sleep(400);
+};
+Game.prototype.run = async function () {
+this.deal();
+this.io.phase('deal');
+this.io.update();
+await this.io.sleep(400);
+if (this.cfg.swap3) await this.swapPhase();
+if (this.cfg.needQue) await this.quePhase();
+else { for (var i = 0; i < 4; i++) this.players[i].que = -1; }
+this.turn = this.dealer;
+await this.runTurn(this.dealer, 'none');
+};
+Game.prototype.hasQue = function (p) {
+if (p.que < 0) return false;
+for (var t = p.que * 9; t < p.que * 9 + 9; t++) if (p.counts[t] > 0) return true;
+return false;
+};
+Game.prototype.canHuNow = function (p) {
+if (this.hasQue(p)) return false;
+if (M.sumCounts(p.counts) !== 14 - p.melds.length * 3) return false;
+return M.isWinningCounts(p.counts, p.melds.length);
+};
+Game.prototype.selfActions = function (idx) {
+var p = this.players[idx], acts = [];
+if (this.canHuNow(p)) acts.push({ type: 'hu', tile: p.lastDraw >= 0 ? p.lastDraw : -1 });
+for (var t = 0; t < 27; t++) {
+if (p.que >= 0 && M.suitOf(t) === p.que) continue;
+if (p.counts[t] === 4) acts.push({ type: 'gang', gangType: 'an', tile: t });
+}
+for (var i = 0; i < p.melds.length; i++) {
+var m = p.melds[i];
+if (m.type === 'pung' && p.counts[m.tile] >= 1) acts.push({ type: 'gang', gangType: 'bu', tile: m.tile });
+}
+return acts;
+};
+Game.prototype.runTurn = async function (idx, drawMode) {
+if (this.over) return;
+var p = this.players[idx];
+if (p.done) {
+var nx = this.nextAlive(idx);
+if (nx === idx) return this.endDrawGame();
+return this.runTurn(nx, 'front');
+}
+this.turn = idx;
+if (drawMode === 'front' || drawMode === 'back') {
+var t = drawMode === 'front' ? this.drawFront() : this.drawBack();
+if (t < 0) return this.endDrawGame();
+p.counts[t]++;
+p.lastDraw = t;
+this.gangFlag[idx] = (drawMode === 'back');
+this.io.update();
+if (!p.isHuman) await this.io.sleep(this.cfg.aiSpeed);
+else this.io.update();
+}
+while (true) {
+if (this.over || p.done) return;
+var acts = this.selfActions(idx);
+if (acts.length) {
+var pick;
+if (p.isHuman) pick = await this.io.askAction(p, acts, 'self');
+else pick = this.aiSelfAction(p, acts);
+if (pick && pick.type === 'hu') {
+this.doHu(idx, {
+selfDraw: true,
+winTile: p.lastDraw >= 0 ? p.lastDraw : -1,
+gangFlower: this.gangFlag[idx],
+haidi: this.remaining() === 0,
+tianhu: this.discardCount === 0 && idx === this.dealer,
+dihu: this.discardCount === 0 && idx !== this.dealer
+});
+if (this.over) return;
+return this.runTurn(this.nextAlive(idx), 'front');
+}
+if (pick && pick.type === 'gang') {
+var res = await this.doGang(idx, pick.tile, pick.gangType, -1);
+if (this.over) return;
+if (res === 'robbed') return this.runTurn(this.nextAlive(idx), 'front');
+var nt = this.drawBack();
+if (nt < 0) return this.endDrawGame();
+p.counts[nt]++;
+p.lastDraw = nt;
+this.gangFlag[idx] = true;
+this.io.update();
+await this.io.sleep(p.isHuman ? 120 : this.cfg.aiSpeed);
+continue;
+}
+}
+// 出牌
+var allowed = null;
+if (this.hasQue(p)) {
+allowed = [];
+for (var q = p.que * 9; q < p.que * 9 + 9; q++) if (p.counts[q] > 0) allowed.push(q);
+if (p.isHuman && this.cfg.needQue) this.io.hint('请先打完定缺（' + M.SUITS[p.que] + '）的牌');
+}
+var tile;
+if (p.isHuman) {
+tile = await this.io.askDiscard(p, allowed);
+} else {
+await this.io.sleep(this.cfg.aiSpeed);
+tile = this.aiDiscard(p);
+}
+if (tile == null || p.counts[tile] <= 0) continue;
+this.doDiscard(idx, tile);
+return this.afterDiscard(idx, tile);
+}
+};
+Game.prototype.doDiscard = function (idx, tile) {
+var p = this.players[idx];
+p.counts[tile]--;
+p.discards.push(tile);
+p.lastDraw = -1;
+p.ting = M.isTing(p.counts, p.melds.length, p.que);
+p.tingTiles = p.ting ? M.winningWaits(p.counts, p.melds.length, p.que) : [];
+this.lastDiscard = { player: idx, tile: tile };
+this.discardCount++;
+this.gangFlag[idx] = false;
+this.io.update();
+};
+Game.prototype.canHuOn = function (p, tile) {
+if (p.done) return false;
+if (p.que >= 0 && M.suitOf(tile) === p.que) return false;
+if (this.hasQue(p)) return false;
+if (M.sumCounts(p.counts) !== 13 - p.melds.length * 3) return false;
+p.counts[tile]++;
+var ok = M.isWinningCounts(p.counts, p.melds.length);
+p.counts[tile]--;
+return ok;
+};
+Game.prototype.afterDiscard = async function (from, tile) {
+if (this.over) return;
+var self = this;
+var huList = [], gangList = [], pengList = [];
+for (var k = 1; k <= 3; k++) {
+var i = (from + k) % 4;
+var p = this.players[i];
+if (p.done) continue;
+if (this.canHuOn(p, tile)) huList.push(i);
+if (p.que >= 0 && M.suitOf(tile) === p.que) continue;
+if (p.counts[tile] === 3) gangList.push(i);
+if (p.counts[tile] >= 2) pengList.push(i);
+}
+// 1) 胡（优先级最高）
+if (huList.length) {
+var winners = this.cfg.multipleHu ? huList : [huList[0]];
+var realWinners = [];
+for (var w = 0; w < winners.length; w++) {
+var wi = winners[w], wp = this.players[wi];
+if (wp.isHuman) {
+var pick = await this.io.askAction(wp, [{ type: 'hu', tile: tile }, { type: 'pass' }], 'discard', from, tile);
+if (pick && pick.type === 'hu') realWinners.push(wi);
+} else realWinners.push(wi);
+}
+if (realWinners.length) {
+for (var r = 0; r < realWinners.length; r++) {
+this.doHu(realWinners[r], {
+selfDraw: false, winTile: tile, from: from,
+haidi: this.remaining() === 0,
+gangPao: this.gangFlag[from]
+});
+if (this.over) return;
+}
+this.io.update();
+await this.io.sleep(400);
+if (this.over) return;
+return this.runTurn(this.nextAlive(from), 'front');
+}
+}
+// 2) 碰 / 杠：合并成一次询问，只列出真正满足条件的动作
+//    明杠＝手上正好三张；碰＝手上至少两张。都不满足的人不会被问到。
+var gangPick = -1, pengPick = -1;
+for (var c2 = 0; c2 < pengList.length; c2++) {
+var ci = pengList[c2], cp = this.players[ci];
+var canGang = gangList.indexOf(ci) >= 0;
+var opts = [];
+if (canGang) opts.push({ type: 'gang', gangType: 'ming', tile: tile });
+opts.push({ type: 'peng', tile: tile });
+if (cp.isHuman) {
+var cpk = await this.io.askAction(cp, opts.concat([{ type: 'pass' }]), 'other', from, tile);
+if (!cpk || cpk.type === 'pass') continue;
+if (cpk.type === 'gang' && canGang) { if (gangPick < 0) gangPick = ci; }
+else if (cpk.type === 'peng') { if (pengPick < 0) pengPick = ci; }
+continue;
+}
+if (canGang && this.aiWantGang(cp, tile)) { if (gangPick < 0) gangPick = ci; continue; }
+if (this.aiWantPeng(cp, tile)) { if (pengPick < 0) pengPick = ci; }
+}
+// 3) 结算：明杠优先于碰，同级按座位顺序
+if (gangPick >= 0) {
+var res = await this.doGang(gangPick, tile, 'ming', from);
+if (this.over) return;
+if (res === 'robbed') return this.runTurn(this.nextAlive(from), 'front');
+return this.runTurn(gangPick, 'back');
+}
+if (pengPick >= 0) {
+this.doPeng(pengPick, tile, from);
+return this.runTurn(pengPick, 'none');
+}
+// 4) 无人响应
+var nx = this.nextAlive(from);
+if (nx === from) return this.endDrawGame();
+return this.runTurn(nx, 'front');
+};
+Game.prototype.doPeng = function (idx, tile, from) {
+var p = this.players[idx];
+this.takeDiscard(from, tile);
+p.counts[tile] -= 2;
+p.melds.push({ type: 'pung', tile: tile, from: from });
+p.lastDraw = -1;
+this.log(p.name + ' 碰 ' + M.tileName(tile));
+this.io.update();
+this.io.say(p.name + ' 碰！');
+};
+// 被别家碰/杠/胡走的牌，从牌河里取回
+Game.prototype.takeDiscard = function (from, tile) {
+if (from == null || from < 0) return;
+var p = this.players[from];
+if (!p || !p.discards.length) return;
+if (p.discards[p.discards.length - 1] === tile) p.discards.pop();
+};
+Game.prototype.doGang = async function (idx, tile, gangType, from) {
+var p = this.players[idx];
+var cfg = this.cfg;
+var payers = [];
+if (gangType === 'an') {
+p.counts[tile] -= 4;
+p.melds.push({ type: 'kong', an: true, tile: tile, from: idx });
+for (var i = 0; i < 4; i++) if (i !== idx && !this.players[i].done) payers.push(i);
+this.payMulti(payers, cfg.base * cfg.angangScore, idx, '暗杠');
+this.log(p.name + ' 暗杠 ' + M.tileName(tile) + '（' + cfg.angangScore + '分×3家）');
+this.io.say(p.name + ' 暗杠！');
+this.gangFlag[idx] = true;
+this.io.update();
+return 'ok';
+}
+if (gangType === 'bu') {
+// 抢杠胡检查
+var robbers = [];
+for (var k = 1; k <= 3; k++) {
+var j = (idx + k) % 4;
+if (this.players[j].done) continue;
+if (this.canHuOn(this.players[j], tile)) robbers.push(j);
+}
+var rob = -1;
+for (var r = 0; r < robbers.length; r++) {
+var rp = this.players[robbers[r]];
+if (rp.isHuman) {
+var pk = await this.io.askAction(rp, [{ type: 'hu', tile: tile }, { type: 'pass' }], 'other', idx, tile);
+if (pk && pk.type === 'hu') { rob = robbers[r]; break; }
+} else { rob = robbers[r]; break; }
+}
+if (rob >= 0) {
+// 取消杠：刻子保持原状，被抢的那张归胡牌方
+p.counts[tile] -= 1;
+this.log(rp2(this, rob).name + ' 抢杠胡！', 'hl');
+this.doHu(rob, { selfDraw: false, winTile: tile, from: idx, qiangGang: true });
+return 'robbed';
+}
+p.counts[tile] -= 1;
+for (var m = 0; m < p.melds.length; m++) if (p.melds[m].type === 'pung' && p.melds[m].tile === tile) { p.melds[m].type = 'kong'; p.melds[m].bu = true; break; }
+for (var q = 0; q < 4; q++) if (q !== idx && !this.players[q].done) payers.push(q);
+this.payMulti(payers, cfg.base * cfg.bugangScore, idx, '弯杠');
+this.log(p.name + ' 弯杠 ' + M.tileName(tile) + '（' + cfg.bugangScore + '分×3家）');
+this.io.say(p.name + ' 杠！');
+this.io.update();
+return 'ok';
+}
+// 明杠（点杠）
+this.takeDiscard(from, tile);
+p.counts[tile] -= 3;
+p.melds.push({ type: 'kong', tile: tile, from: from });
+this.payMulti([from], cfg.base * cfg.zhigangScore, idx, '直杠');
+this.log(p.name + ' 直杠 ' + M.tileName(tile) + '（' + this.players[from].name + ' 付 ' + cfg.zhigangScore + '分）');
+this.io.say(p.name + ' 杠！');
+this.gangFlag[idx] = true;
+this.io.update();
+return 'ok';
+};
+function rp2(g, i) { return g.players[i]; }
+Game.prototype.payMulti = function (payers, amount, to, reason) {
+var total = 0;
+for (var i = 0; i < payers.length; i++) {
+this.players[payers[i]].money -= amount;
+total += amount;
+}
+this.players[to].money += total;
+this.io.update();
+return total;
+};
+Game.prototype.doHu = function (idx, info) {
+var p = this.players[idx];
+var cfg = this.cfg;
+if (!info.selfDraw) this.takeDiscard(info.from, info.winTile);
+var counts = M.copyCounts(p.counts);
+if (!info.selfDraw) counts[info.winTile]++;
+var ev = M.evaluateWin(counts, p.melds, info.winTile, {
+selfDraw: info.selfDraw, gangFlower: info.gangFlower, qiangGang: info.qiangGang,
+gangPao: info.gangPao, haidi: info.haidi, tianhu: info.tianhu, dihu: info.dihu,
+config: cfg
+});
+var score = ev.score;
+var payers = [];
+var mode = info.selfDraw ? 'zimo' : 'dianpao';
+if (mode === 'zimo') {
+if (cfg.zimoAddBase) score += cfg.base;
+for (var i = 0; i < 4; i++) if (i !== idx && !this.players[i].done) payers.push(i);
+for (var k = 0; k < payers.length; k++) {
+this.players[payers[k]].money -= score;
+p.money += score;
+}
+} else {
+this.players[info.from].money -= score;
+p.money += score;
+}
+p.done = true;
+p.huInfo = {
+pattern: ev.pattern, fan: ev.fan, finalFan: ev.finalFan, capped: ev.capped,
+mult: ev.mult, score: score, extras: ev.extras.slice(), mode: mode,
+from: info.from, selfDraw: !!info.selfDraw, winTile: info.winTile,
+payers: payers.slice(), info: info
+};
+this.log(p.name + ' 胡牌：' + ev.pattern + (ev.extras.length ? ' + ' + ev.extras.join(' + ') : '') +
+' → ' + ev.fan + '番' + (ev.capped ? '（封顶' + ev.finalFan + '番）' : '') +
+'，' + (mode === 'zimo' ? '自摸，每家 ' : '点炮，' + this.players[info.from].name + ' ') + score + ' 元', 'hl');
+this.io.say(p.name + ' 胡：' + ev.pattern + ' ' + ev.fan + '番', 'hu');
+this.io.update();
+if (!cfg.xuezhan || this.aliveCount() <= 1) {
+this.endGame();
+}
+};
+Game.prototype.endGame = function () {
+if (this.over) return;
+this.over = true;
+this.settleAll();
+this.result = { type: 'win', players: this.summary() };
+this.io.finish(this.result);
+};
+Game.prototype.endDrawGame = function () {
+if (this.over) return;
+this.over = true;
+this.log('荒庄：牌墙摸完', 'hl');
+this.settleAll();
+// 查花猪
+var cfg = this.cfg;
+if (cfg.huaZhu && cfg.needQue) {
+var hua = [];
+for (var i = 0; i < 4; i++) {
+var p = this.players[i];
+if (p.done) continue;
+var bad = false;
+for (var t = p.que * 9; t < p.que * 9 + 9; t++) if (p.counts[t] > 0) bad = true;
+// 已碰杠的缺门牌也算
+for (var m = 0; m < p.melds.length; m++) if (M.suitOf(p.melds[m].tile) === p.que) bad = true;
+if (bad) hua.push(i);
+}
+if (hua.length) {
+var capMult = Math.pow(2, ((cfg.capFan > 0 ? cfg.capFan : 6) - 1));
+var amount = cfg.base * capMult;
+for (var h = 0; h < hua.length; h++) {
+var hp = this.players[hua[h]];
+for (var j = 0; j < 4; j++) {
+if (j === hua[h] || hua.indexOf(j) >= 0) continue;
+this.players[j].money += amount;
+hp.money -= amount;
+}
+hp.huaZhu = true;
+this.log(hp.name + ' 是花猪，赔每家 ' + amount + ' 元', 'hl');
+}
+}
+}
+// 查大叫
+if (cfg.chaDaJiao) {
+var tingList = [], notTing = [];
+for (var a = 0; a < 4; a++) {
+var pa = this.players[a];
+if (pa.done) continue;
+if (pa.huaZhu) continue;
+if (M.isTing(pa.counts, pa.melds.length, pa.que)) tingList.push(a);
+else notTing.push(a);
+}
+if (tingList.length && notTing.length) {
+for (var n = 0; n < notTing.length; n++) {
+var np = this.players[notTing[n]];
+for (var ti = 0; ti < tingList.length; ti++) {
+var tp = this.players[tingList[ti]];
+var maxScore = this.maxTingScore(tp);
+np.money -= maxScore;
+tp.money += maxScore;
+this.log(np.name + ' 未听牌，赔 ' + tp.name + ' ' + maxScore + ' 元（' + tp.name + ' 大叫）', 'hl');
+}
+}
+}
+}
+this.result = { type: 'draw', players: this.summary() };
+this.io.finish(this.result);
+};
+Game.prototype.maxTingScore = function (p) {
+var waits = M.winningWaits(p.counts, p.melds.length, p.que);
+var best = 0;
+for (var i = 0; i < waits.length; i++) {
+var c = M.copyCounts(p.counts);
+c[waits[i]]++;
+var ev = M.evaluateWin(c, p.melds, waits[i], { selfDraw: false, config: this.cfg });
+if (ev.score > best) best = ev.score;
+}
+return best || this.cfg.base;
+};
+Game.prototype.settleAll = function () {
+for (var i = 0; i < 4; i++) {
+var p = this.players[i];
+p.delta = p.money - p.moneyStart;
+}
+};
+Game.prototype.summary = function () {
+var out = [];
+for (var i = 0; i < 4; i++) {
+var p = this.players[i];
+out.push({
+name: p.name, delta: p.money - p.moneyStart, money: p.money,
+hu: p.huInfo, ting: p.ting, huaZhu: !!p.huaZhu, que: p.que
+});
+}
+return out;
+};
+Game.prototype.aiSelfAction = function (p, acts) {
+for (var i = 0; i < acts.length; i++) if (acts[i].type === 'hu') return acts[i];
+// 杠一般不拒绝（除非会破坏听牌且未听）
+for (var j = 0; j < acts.length; j++) {
+if (acts[j].type === 'gang') {
+var a = acts[j];
+var c = M.copyCounts(p.counts);
+if (a.gangType === 'an') c[a.tile] -= 4; else c[a.tile] -= 1;
+if (M.isTing(c, p.melds.length + (a.gangType === 'an' ? 1 : 0), p.que)) return a;
+// 未听牌时也杠（拿分）
+if (!p.ting) return a;
+}
+}
+return null;
+};
+Game.prototype.aiWantPeng = function (p, tile) {
+if (p.que >= 0 && M.suitOf(tile) === p.que) return false;
+if (this.hasQue(p) && p.que >= 0) return false; // 先打缺
+var c = p.counts;
+if (c[tile] < 2) return false;
+// 已听牌：不碰（除非能直接胡）
+if (p.ting) return false;
+var pairs = 0;
+for (var t = 0; t < 27; t++) if (c[t] >= 2) pairs++;
+if (pairs >= 3) return true;
+return Math.random() < 0.55;
+};
+Game.prototype.aiWantGang = function (p, tile) {
+if (p.que >= 0 && M.suitOf(tile) === p.que) return false;
+if (this.hasQue(p)) return false;
+return true;
+};
+// 已见牌（各家牌河 + 副露），用于算进张剩余张数
+Game.prototype.seenCounts = function () {
+var seen = M.emptyCounts();
+for (var i = 0; i < this.players.length; i++) {
+var p = this.players[i], k;
+for (k = 0; k < p.discards.length; k++) seen[p.discards[k]]++;
+for (k = 0; k < p.melds.length; k++) seen[p.melds[k].tile] += 3;
+}
+return seen;
+};
+// 出牌建议：返回每张候选牌的向听数/进张，以及当前最佳
+Game.prototype.discardAdvice = function (p) {
+var c = M.copyCounts(p.counts);
+var uniq = [], t;
+for (t = 0; t < 27; t++) if (c[t] > 0) uniq.push(t);
+if (!uniq.length) return null;
+var melds = p.melds.length;
+// 还留着缺门牌：必须先打缺
+if (p.que >= 0) {
+var queTiles = uniq.filter(function (x) { return M.suitOf(x) === p.que; });
+if (queTiles.length) {
+queTiles.sort(function (a, b) { return (c[a] - c[b]) || (M.rankOf(a) - M.rankOf(b)); });
+var info0 = {};
+uniq.forEach(function (x) { info0[x] = { shanten: 99, ukeire: 0, score: -99999 }; });
+info0[queTiles[0]] = { shanten: 0, ukeire: 0, score: 0 };
+return { best: queTiles[0], bestShanten: 0, bestUkeire: 0, info: info0, mustQue: true };
+}
+}
+var info = {}, minS = 99;
+uniq.forEach(function (x) {
+c[x]--;
+var s = M.shanten(c, melds, -1);
+c[x]++;
+info[x] = { shanten: s, ukeire: 0, score: -s * 1000 };
+if (s < minS) minS = s;
+});
+var seen = this.seenCounts();
+var best = -1, bestU = 0;
+uniq.forEach(function (x) {
+if (info[x].shanten !== minS) return;
+c[x]--;
+var u = M.ukeire(c, melds, -1, seen);
+c[x]++;
+info[x].ukeire = u.total;
+info[x].score = -minS * 1000 + u.total * 5;
+if (info[x].score > (best < 0 ? -1e9 : info[best].score)) { best = x; bestU = u.total; }
+});
+if (best < 0) best = uniq[0];
+return { best: best, bestShanten: minS, bestUkeire: bestU, info: info };
+};
+Game.prototype.keepValue = function (c, t) {
+var r = M.rankOf(t), s = 0;
+s += (c[t] - 1) * 2.4;
+if (r > 1 && c[t - 1] > 0) s += 1.3;
+if (r < 9 && c[t + 1] > 0) s += 1.3;
+if (r > 2 && c[t - 2] > 0) s += 0.55;
+if (r < 8 && c[t + 2] > 0) s += 0.55;
+if (r >= 3 && r <= 7) s += 0.7; else s -= 0.35;
+if (r === 1 || r === 9) s -= 0.35;
+return s;
+};
+Game.prototype.aiDiscard = function (p) {
+var c = M.copyCounts(p.counts);
+var uniq = [];
+for (var t = 0; t < 27; t++) if (c[t] > 0) uniq.push(t);
+if (!uniq.length) return -1;
+// 定缺优先打缺
+if (p.que >= 0) {
+var que = uniq.filter(function (x) { return M.suitOf(x) === p.que; });
+if (que.length) {
+que.sort(function (a, b) { return (c[a] - c[b]) || (M.rankOf(a) - M.rankOf(b)); });
+return que[0];
+}
+}
+// 保听
+var candidates = uniq.slice();
+var bestTing = null, bestWaits = -1;
+if (M.isTing(c, p.melds.length, p.que)) {
+for (var i = 0; i < candidates.length; i++) {
+c[candidates[i]]--;
+if (M.isTing(c, p.melds.length, p.que)) {
+var w = M.winningWaits(c, p.melds.length, p.que).length;
+if (w > bestWaits) { bestWaits = w; bestTing = candidates[i]; }
+}
+c[candidates[i]]++;
+}
+if (bestTing != null) return bestTing;
+}
+// 最没用的牌
+var worst = null, worstVal = 1e9;
+for (var j = 0; j < candidates.length; j++) {
+var v = this.keepValue(c, candidates[j]);
+if (v < worstVal) { worstVal = v; worst = candidates[j]; }
+}
+return worst;
+};
+global.MJGame = Game;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+(function () {
+'use strict';
+var M = window.MJ, GameEng = window.MJGame;
+var SUITC = ['hong', 'lan', 'lv'];
+var S = {
+cfg: Object.assign({}, M.DEFAULT_CONFIG),
+money: [100, 100, 100, 100],
+round: 1,
+dealer: null,
+game: null,
+pending: null,
+sel: [],
+phase: 'config',
+hintText: '',
+tipTile: -1,
+advice: null,
+logs: []
+};
+function $(id) { return document.getElementById(id); }
+function fmt(n) {
+var v = Math.round(n * 100) / 100;
+return v % 1 === 0 ? String(v) : v.toFixed(2);
+}
+function tileHTML(t, cls, size) {
+if (t == null || t < 0) return '';
+cls = cls || ''; size = size || '';
+return '<div class="tile ' + size + ' ' + SUITC[M.suitOf(t)] + ' ' + cls + '" data-t="' + t + '">' +
+'<span class="num">' + M.RANKS[M.rankOf(t) - 1] + '</span>' +
+'<span class="suit">' + M.SUITS[M.suitOf(t)] + '</span></div>';
+}
+function backHTML(size, style) { return '<div class="tile back ' + (size || '') + '" style="' + (style || '') + '"></div>'; }
+function toast(text, type) {
+var t = $('toast');
+t.textContent = text;
+t.className = 'toast show' + (type === 'hu' ? ' hu' : '');
+clearTimeout(toast._t);
+toast._t = setTimeout(function () { t.className = 'toast'; }, 1100);
+}
+function pushLog(text, cls) {
+S.logs.push({ t: text, cls: cls });
+var box = $('log');
+var d = document.createElement('div');
+d.className = cls || '';
+d.textContent = text;
+box.appendChild(d);
+box.scrollTop = box.scrollHeight;
+}
+var io = {
+update: function () { render(); },
+log: function (text, cls) { pushLog(text, cls); },
+say: function (text, type) { toast(text, type); },
+hint: function (text) { S.hintText = text; renderHint(); },
+phase: function (ph) {
+S.phase = ph;
+if (ph === 'swap') { S.sel = []; toast('换三张'); }
+if (ph === 'que') { toast('定缺'); }
+render();
+},
+sleep: function (ms) { return new Promise(function (r) { setTimeout(r, ms || 60); }); },
+askSwap: function () {
+return new Promise(function (res) {
+S.pending = {
+kind: 'swap',
+resolve: function (v) { S.pending = null; S.sel = []; S.hintText = ''; render(); res(v); }
+};
+S.sel = [];
+S.hintText = '选三张同花色的牌换出去，然后点「确定换牌」';
+render();
+});
+},
+askQue: function () {
+return new Promise(function (res) {
+S.pending = {
+kind: 'que',
+resolve: function (v) { S.pending = null; S.hintText = ''; render(); res(v); }
+};
+S.hintText = '选一门花色定缺：这门要全部打光，且不能靠它胡牌';
+render();
+});
+},
+askAction: function (p, acts, context, from, tile) {
+return new Promise(function (res) {
+S.pending = {
+kind: 'action', acts: acts, context: context, from: from, tile: tile,
+resolve: function (v) { S.pending = null; S.hintText = ''; render(); res(v); }
+};
+render();
+});
+},
+askDiscard: function (p, allowed) {
+return new Promise(function (res) {
+S.pending = {
+kind: 'discard', allowed: allowed,
+resolve: function (v) { S.pending = null; S.tipTile = -1; S.advice = null; S.hintText = ''; render(); res(v); }
+};
+S.hintText = allowed ? '先打完定缺（' + M.SUITS[p.que] + '）的牌' : '轮到你出牌，点一张手牌打出（点错了会提示）';
+S.tipTile = -1;
+S.advice = null;
+render();
+});
+},
+finish: function (result) {
+S.pending = null;
+render();
+showResult(result);
+}
+};
+function render() {
+var g = S.game;
+renderBadges();
+renderScores();
+if (!g) return;
+$('wall-left').textContent = g.remaining();
+var turnName = g.over ? '本局结束' : (g.turn >= 0 ? g.players[g.turn].name + ' 出牌' : '…');
+if (S.pending && S.pending.kind === 'action') turnName = '等你决定：碰 / 杠 / 胡';
+if (S.pending && S.pending.kind === 'discard') turnName = '轮到你出牌';
+if (S.phase === 'swap') turnName = '换三张';
+if (S.phase === 'que') turnName = '定缺';
+$('turnbar').textContent = turnName;
+$('round-label').textContent = '第 ' + g.roundNo + ' 局';
+for (var i = 0; i < 4; i++) { renderSeat(i); renderRiver(i); }
+renderLast();
+renderHint();
+renderActionbar();
+}
+function renderBadges() {
+var c = S.cfg;
+var arr = [
+'底分 <b>' + c.base + '</b> 元',
+'封顶 <b>' + (c.capFan > 0 ? c.capFan + ' 番' : '无') + '</b>',
+'换三张 <b>' + (c.swap3 ? '开' : '关') + '</b>',
+'定缺 <b>' + (c.needQue ? '开' : '关') + '</b>',
+c.xuezhan ? '血战到底' : '一家胡即止',
+c.multipleHu ? '一炮多响' : '只赔一家',
+c.genFan ? '根加番' : '根不加番',
+'杠 <b>' + (c.gangFan ? '加番' : '不加番') + '</b>'
+];
+$('badges').innerHTML = arr.map(function (x) { return '<span class="badge">' + x + '</span>'; }).join('');
+}
+function renderScores() {
+var g = S.game;
+var names = g ? g.players.map(function (p) { return p.name; }) : ['你', '下家', '对家', '上家'];
+var money = g ? g.players.map(function (p) { return p.money; }) : S.money;
+var start = g ? g.players.map(function (p) { return p.moneyStart; }) : [100, 100, 100, 100];
+var html = '';
+for (var i = 0; i < 4; i++) {
+var d = money[i] - start[i];
+html += '<div class="score-row' + (i === 0 ? ' me' : '') + '">' +
+'<span class="sname">' + names[i] + '</span>' +
+'<span class="sval">¥' + fmt(money[i]) +
+(Math.abs(d) > 0.001 ? ' <span class="' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '+' : '') + fmt(d) + '</span>' : '') +
+'</span></div>';
+}
+$('score-list').innerHTML = html;
+}
+function meldHTML(m, i, size) {
+var out = '<div class="row" style="margin:2px 5px 2px 0;flex-wrap:nowrap;gap:1px">';
+if (m.type === 'chow') {
+out += tileHTML(m.tile, '', size) + tileHTML(m.tile + 1, '', size) + tileHTML(m.tile + 2, '', size);
+} else if (m.type === 'pung') {
+out += tileHTML(m.tile, '', size) + tileHTML(m.tile, '', size) + tileHTML(m.tile, '', size);
+} else {
+if (m.an && i !== 0) out += backHTML(size) + backHTML(size) + backHTML(size) + backHTML(size);
+else out += tileHTML(m.tile, '', size) + tileHTML(m.tile, '', size) + tileHTML(m.tile, '', size) + tileHTML(m.tile, '', size);
+}
+return out + '</div>';
+}
+function headHTML(p) {
+return '<div class="seat-head">' +
+'<span class="pname">' + p.name + '</span>' +
+'<span class="pmoney">¥' + fmt(p.money) + '</span>' +
+(p.que >= 0 ? '<span class="pque">缺' + M.SUITS[p.que] + '</span>' : '') +
+(p.done ? '<span class="pdone">已胡 ' + (p.huInfo ? p.huInfo.fan + '番' : '') + '</span>' : '') +
+'</div>';
+}
+function renderSeat(i) {
+var g = S.game;
+var box = $('seat-' + i);
+if (!g) { box.innerHTML = ''; return; }
+var p = g.players[i];
+var isMe = i === 0;
+var active = (g.turn === i && !g.over) || (S.pending && S.pending.kind === 'action' && S.pending.context === 'self' && g.turn === i);
+var melds = '';
+for (var k = 0; k < p.melds.length; k++) melds += meldHTML(p.melds[k], i, isMe ? 's' : 'xs');
+if (isMe) {
+var allowed = (S.pending && S.pending.kind === 'discard') ? S.pending.allowed : null;
+var tiles = M.countsToTiles(p.counts);
+var hand = '<div class="row hand-wrap" id="my-hand">';
+var prevSuit = -1;
+for (var t = 0; t < tiles.length; t++) {
+var tile = tiles[t];
+var canClick = false;
+if (S.pending) {
+if (S.pending.kind === 'discard') canClick = !allowed || allowed.indexOf(tile) >= 0;
+if (S.pending.kind === 'swap') canClick = true;
+}
+var cls = (canClick ? 'clickable' : '') + (S.sel.indexOf(tile) >= 0 ? ' sel' : '');
+if (S.tipTile === tile) cls += ' hintable';
+var gap = (prevSuit >= 0 && M.suitOf(tile) !== prevSuit) ? ' style="margin-left:9px"' : '';
+hand += tileHTML(tile, cls, '') .replace('<div class="tile ', '<div' + gap + ' class="tile ');
+prevSuit = M.suitOf(tile);
+}
+hand += '</div>';
+var tingInfo = '';
+if (!p.done && p.tingTiles && p.tingTiles.length) {
+tingInfo = '<span class="ting">听 ' + p.tingTiles.map(function (x) { return M.tileShort(x); }).join(' ') + '</span>';
+}
+box.innerHTML = headHTML(p) +
+(melds ? '<div class="row">' + melds + '</div>' : '') +
+'<div class="self-info">' + tingInfo + '<span style="flex:1"></span>' +
+'<span style="font-size:10.5px;color:#9fb4a8">手牌 ' + M.sumCounts(p.counts) + ' 张</span>' +
+(p.done ? '' : '<button class="act small" id="btn-tip" style="padding:4px 10px;font-size:11.5px">提示</button>') + '</div>' +
+'<div class="river river-inline" id="river-0"></div>' +
+hand +
+'<div class="hintbar" id="hintbar"></div>' +
+'<div class="actionbar" id="actionbar"></div>';
+box.className = 'seat p-bottom' + (active ? ' active' : '') + (p.done ? ' done' : '');
+} else {
+var n = M.sumCounts(p.counts);
+var backs = '';
+for (var b = 0; b < n; b++) backs += backHTML('xs', 'margin-left:-2px');
+box.innerHTML = headHTML(p) +
+(melds ? '<div class="row" style="justify-content:center">' + melds + '</div>' : '') +
+'<div class="row" style="justify-content:center;margin-top:4px">' + backs + '</div>';
+box.className = 'seat p-' + (i === 1 ? 'right' : i === 2 ? 'top' : 'left') + (active ? ' cur' : '');
+}
+}
+function renderRiver(i) {
+var g = S.game;
+var box = $('river-' + i);
+if (!g) { box.innerHTML = ''; return; }
+var p = g.players[i];
+var label = ['我的牌河', '下家牌河', '对家牌河', '上家牌河'][i];
+box.setAttribute('data-label', label + (p.done ? ' · 已胡' : ''));
+var html = '';
+for (var d = 0; d < p.discards.length; d++) {
+var isLast = g.lastDiscard && g.lastDiscard.player === i && d === p.discards.length - 1;
+html += tileHTML(p.discards[d], isLast ? 'last' : '', 'xs');
+}
+box.innerHTML = html || '<span style="font-size:10px;color:rgba(255,255,255,.18)">—</span>';
+box.classList.toggle('empty', !html);
+}
+function renderLast() {
+var g = S.game;
+var box = $('last-area');
+if (!g || !g.lastDiscard) { box.innerHTML = '<span style="opacity:.45">— 开局 —</span>'; return; }
+var ld = g.lastDiscard;
+box.innerHTML = '<span>' + g.players[ld.player].name + ' 打出</span>' + tileHTML(ld.tile, 'last', 's');
+}
+function renderHint() {
+$('hintbar').textContent = S.advice ? '' : (S.hintText || '');
+}
+function renderActionbar() {
+var bar = $('actionbar');
+if (!bar) return;
+var g = S.game;
+var P = S.pending;
+var html = '';
+if (!P) { bar.innerHTML = ''; return; }
+if (P.kind === 'swap') {
+var okSame = S.sel.length === 3 && S.sel.every(function (t) { return M.suitOf(t) === M.suitOf(S.sel[0]); });
+var me = g.players[0];
+var cnts = [0, 0, 0];
+for (var q = 0; q < 27; q++) cnts[M.suitOf(q)] += me.counts[q];
+var suitName = S.sel.length ? M.SUITS[M.suitOf(S.sel[0])] : '—';
+html = '<span class="swapinfo">已选 <b>' + S.sel.length + '</b>/3' +
+(S.sel.length ? ' · ' + suitName : ' · 点花色一键选') + '</span>';
+for (var sq = 0; sq < 3; sq++) {
+html += '<button class="act small suitbtn' + (cnts[sq] < 3 ? ' dim' : '') +
+'" data-suitswap="' + sq + '">' + M.SUITS[sq] + ' <span class="n">' + cnts[sq] + '</span></button>';
+}
+html += '<button class="act small" id="act-clearsel">重选</button>' +
+'<button class="act" id="act-confirmswap"' + (okSame ? '' : ' disabled') + '>确定换牌</button>';
+} else if (P.kind === 'que') {
+for (var s = 0; s < 3; s++) {
+var cnt = 0;
+for (var t = s * 9; t < s * 9 + 9; t++) cnt += g.players[0].counts[t];
+html += '<button class="act" data-que="' + s + '">缺' + M.SUITS[s] + ' <span style="font-size:11px;opacity:.7">' + cnt + '张</span></button>';
+}
+} else if (P.kind === 'action') {
+for (var i = 0; i < P.acts.length; i++) {
+var a = P.acts[i];
+var label = a.type === 'hu' ? '胡' : a.type === 'peng' ? '碰' :
+(a.gangType === 'an' ? '暗杠' : a.gangType === 'bu' ? '补杠' : '明杠');
+html += '<button class="' + (a.type === 'hu' ? 'act hu' : 'act') + '" data-act="' + a.type +
+'" data-tile="' + a.tile + '" data-gang="' + (a.gangType || '') + '">' + label + '</button>';
+}
+html += '<button class="act pass" data-act="pass">过</button>';
+} else if (P.kind === 'discard') {
+if (S.advice) {
+var A = S.advice, adv = A.adv;
+var mine = adv.info[A.tile], top = adv.info[adv.best];
+var why;
+if (top.shanten < mine.shanten) {
+why = top.shanten === 0 ? '能直接听牌' : '离听牌更近';
+} else if (top.ukeire > mine.ukeire) {
+why = '进张多 ' + (top.ukeire - mine.ukeire) + ' 张';
+} else {
+why = '牌型更整齐';
+}
+html = '<div class="advice">' +
+'<span class="atext">是否打出「<b>' + M.tileName(A.tile) + '</b>」？「<b>' + M.tileName(adv.best) + '</b>」更加符合</span>' +
+'<span class="atip">当前最佳 · ' + why + '</span>' +
+'<button class="act" data-adv="best">改打「' + M.tileName(adv.best) + '」</button>' +
+'<button class="act small" data-adv="mine">仍打「' + M.tileName(A.tile) + '」</button>' +
+'<button class="act small" data-adv="cancel">取消</button>' +
+'</div>';
+} else {
+html = '<span style="font-size:12px;color:#bcd4c7;align-self:center">点手牌出牌</span>' +
+'<button class="act small" id="act-tip">提示</button>';
+}
+}
+bar.innerHTML = html;
+}
+document.addEventListener('click', function (e) {
+var P = S.pending;
+var handEl = e.target.closest('#my-hand .tile');
+if (handEl && P) {
+var t = Number(handEl.dataset.t);
+if (P.kind === 'discard') {
+if (S.advice) return;                       // 提示条挂着时，手牌点击先不生效
+if (P.allowed && P.allowed.indexOf(t) < 0) { toast('先打缺门'); return; }
+var adv = S.game.discardAdvice(S.game.players[0]);
+if (adv && !adv.mustQue && adv.best !== t) {
+var mine = adv.info[t], top = adv.info[adv.best];
+var worse = mine.shanten > top.shanten ||
+(mine.shanten === top.shanten && top.ukeire - mine.ukeire >= 8);
+if (worse) { S.advice = { tile: t, adv: adv }; S.tipTile = adv.best; render(); return; }
+}
+P.resolve(t);
+return;
+}
+if (P.kind === 'swap') {
+var pl = S.game.players[0];
+var si = S.sel.indexOf(t);
+if (si >= 0) { S.sel.splice(si, 1); render(); return; }
+// 换了花色就重新开始选，不弹错误（避免"点了没反应"）
+if (S.sel.length && M.suitOf(S.sel[0]) !== M.suitOf(t)) {
+S.sel = [t];
+render();
+return;
+}
+if (S.sel.length >= 3) { toast('最多三张，点已选的牌可取消'); return; }
+if (S.sel.filter(function (x) { return x === t; }).length >= pl.counts[t]) return;
+S.sel.push(t);
+render();
+return;
+}
+}
+var actBtn = e.target.closest('[data-act]');
+if (actBtn && P && P.kind === 'action') {
+var kind = actBtn.dataset.act;
+if (kind === 'pass') { P.resolve({ type: 'pass' }); return; }
+// 二次校验：只有牌型真的满足，才允许执行（防止误点/状态过期）
+var at = Number(actBtn.dataset.tile), me = S.game.players[0], gt = actBtn.dataset.gang || '';
+if (kind === 'peng' && me.counts[at] < 2) { toast('手上不足两张，不能碰'); return; }
+if (kind === 'gang') {
+if (gt === 'an' && me.counts[at] !== 4) { toast('手上不是四张，不能暗杠'); return; }
+if (gt === 'ming' && me.counts[at] !== 3) { toast('手上不是三张，不能明杠'); return; }
+if (gt === 'bu' && me.counts[at] < 1) { toast('手上没有这张，不能补杠'); return; }
+}
+if (kind === 'hu') { P.resolve({ type: 'hu', tile: at }); return; }
+if (kind === 'peng') { P.resolve({ type: 'peng', tile: at }); return; }
+if (kind === 'gang') { P.resolve({ type: 'gang', tile: at, gangType: gt || 'ming' }); return; }
+}
+var queBtn = e.target.closest('[data-que]');
+if (queBtn && P && P.kind === 'que') { P.resolve(Number(queBtn.dataset.que)); return; }
+if (e.target.closest('#act-confirmswap')) {
+if (S.sel.length !== 3) return;
+if (!S.sel.every(function (t) { return M.suitOf(t) === M.suitOf(S.sel[0]); })) { toast('必须同一花色'); return; }
+P.resolve(S.sel.slice());
+return;
+}
+var suitBtn2 = e.target.closest('[data-suitswap]');
+if (suitBtn2 && P && P.kind === 'swap') {
+var sw = Number(suitBtn2.dataset.suitswap);
+var picked = S.game.pickSwapSuit(S.game.players[0], sw);
+if (picked.length < 3) { toast('这门不满三张'); return; }
+S.sel = picked;
+render();
+return;
+}
+if (e.target.closest('#act-clearsel')) { S.sel = []; render(); return; }
+if (e.target.closest('#btn-side')) {
+var sd = document.querySelector('.side');
+if (sd) sd.classList.toggle('open');
+return;
+}
+if (e.target.closest('#act-tip') || e.target.closest('#btn-tip')) {
+if (S.advice) return;                        // 提示条挂着时先按提示条上的选择来
+var p0 = S.game.players[0];
+var adv0 = S.game.discardAdvice(p0);
+S.tipTile = adv0 ? adv0.best : S.game.aiDiscard(p0);
+S.advice = null;
+render();
+return;
+}
+var advBtn = e.target.closest('[data-adv]');
+if (advBtn && S.advice && P && P.kind === 'discard') {
+var mode = advBtn.dataset.adv;
+var A = S.advice;
+if (mode === 'cancel') { S.advice = null; render(); return; }
+var tile = mode === 'best' ? A.adv.best : A.tile;
+S.advice = null;
+P.resolve(tile);
+return;
+}
+});
+function showResult(result) {
+var g = S.game;
+var rows = '';
+var list = result.players;
+for (var i = 0; i < list.length; i++) {
+var r = list[i], res, detail = '';
+if (r.hu) {
+res = r.hu.selfDraw ? '<b>自摸</b>' : '胡 ' + g.players[r.hu.from].name;
+detail = r.hu.pattern + (r.hu.extras.length ? ' +' + r.hu.extras.join('+') : '');
+} else if (r.huaZhu) { res = '花猪'; detail = '留了缺门牌'; }
+else { res = '未胡'; detail = r.ting ? '已听牌' : '未听牌'; }
+rows += '<tr' + (i === 0 ? ' class="me"' : '') + '>' +
+'<td>' + r.name + '</td><td>' + res + '</td>' +
+'<td style="color:#e6c46a">' + detail +
+(r.hu ? '<span class="tag">' + r.hu.fan + '番' + (r.hu.capped ? '·封顶' : '') + ' → ' + fmt(r.hu.score) + '元</span>' : '') + '</td>' +
+'<td class="big ' + (r.delta >= 0 ? 'up' : 'down') + '">' + (r.delta > 0 ? '+' : '') + fmt(r.delta) + '</td>' +
+'<td>¥' + fmt(r.money) + '</td></tr>';
+}
+$('result-modal').innerHTML =
+'<h2>' + (result.type === 'draw' ? '荒庄' : '本局结束') + '</h2>' +
+'<div class="sub">' + (result.type === 'draw'
+? '牌墙摸完，按约定查大叫 / 查花猪结算'
+: '自摸各家付，点炮一家付；顺序按番数 × 封顶折算') + '</div>' +
+'<table class="res-table"><thead><tr><th>玩家</th><th>结果</th><th>牌型</th><th>本局输赢</th><th>余额</th></tr></thead><tbody>' +
+rows + '</tbody></table>' +
+'<div style="display:flex;gap:10px;margin-top:18px">' +
+'<button class="startbtn" id="btn-next" style="margin:0">下 一 局</button>' +
+'<button class="startbtn" id="btn-toconfig" style="margin:0;background:linear-gradient(180deg,#4a5f56,#33443c);color:#dbe8e0;box-shadow:0 4px 0 #1d2a24">改约定</button></div>';
+$('ov-result').classList.add('show');
+for (var m = 0; m < 4; m++) S.money[m] = g.players[m].money;
+$('btn-next').onclick = function () {
+$('ov-result').classList.remove('show');
+S.round++;
+startRound((S.dealer + 1) % 4);
+};
+$('btn-toconfig').onclick = function () {
+$('ov-result').classList.remove('show');
+openConfig();
+};
+}
+function startRound(dealer) {
+S.dealer = dealer != null ? dealer : (Math.random() * 4) | 0;
+S.logs = [];
+$('log').innerHTML = '';
+S.game = new GameEng({
+config: S.cfg, io: io, startMoney: 100, money: S.money,
+dealer: S.dealer, roundNo: S.round
+});
+S.game.run().catch(function (err) {
+console.error(err);
+pushLog('【错误】' + err.message, 'hl');
+});
+render();
+}
+function newSession() {
+S.money = [100, 100, 100, 100];
+S.round = 1;
+S.dealer = null;
+startRound();
+}
+function renderConfig() {
+var ph = '';
+for (var k in M.PRESETS) {
+var pr = M.PRESETS[k];
+ph += '<button class="preset" data-preset="' + k + '"><b>' + pr.label + '</b><small>' +
+'底分 ' + pr.cfg.base + ' · 封顶 ' + (pr.cfg.capFan || '无') + ' · ' +
+(pr.cfg.swap3 ? '换三张' : '不换三张') + ' · ' + (pr.cfg.needQue ? '定缺' : '不定缺') +
+' · ' + (pr.cfg.xuezhan ? '血战' : '推倒胡') + '</small></button>';
+}
+$('presets').innerHTML = ph;
+}
+function applyCfgToUI() {
+document.querySelectorAll('.seg').forEach(function (seg) {
+var key = seg.dataset.key;
+seg.querySelectorAll('button').forEach(function (b) {
+b.classList.toggle('on', String(S.cfg[key]) === b.dataset.v);
+});
+});
+document.querySelectorAll('.switch').forEach(function (sw) {
+sw.classList.toggle('on', !!S.cfg[sw.dataset.key]);
+});
+}
+function openConfig() { $('ov-config').classList.add('show'); applyCfgToUI(); }
+document.addEventListener('click', function (e) {
+var pbtn = e.target.closest('[data-preset]');
+if (pbtn) {
+var pr = M.PRESETS[pbtn.dataset.preset];
+for (var k in pr.cfg) S.cfg[k] = pr.cfg[k];
+document.querySelectorAll('.preset').forEach(function (x) { x.classList.remove('on'); });
+pbtn.classList.add('on');
+applyCfgToUI();
+return;
+}
+var segBtn = e.target.closest('.seg button');
+if (segBtn) {
+var key = segBtn.parentNode.dataset.key;
+var raw = segBtn.dataset.v;
+S.cfg[key] = isNaN(Number(raw)) ? raw : Number(raw);
+applyCfgToUI();
+return;
+}
+var sw = e.target.closest('.switch');
+if (sw) { S.cfg[sw.dataset.key] = !S.cfg[sw.dataset.key]; applyCfgToUI(); return; }
+});
+$('btn-start').onclick = function () {
+$('ov-config').classList.remove('show');
+newSession();
+};
+$('btn-rules').onclick = function () { $('ov-rules').classList.add('show'); };
+$('btn-config').onclick = function () { openConfig(); };
+$('btn-restart').onclick = function () {
+if (S.game && !S.game.over && !confirm('当前对局还没结束，确定重新开局？')) return;
+$('ov-result').classList.remove('show');
+newSession();
+toast('重新开局');
+};
+document.querySelectorAll('[data-close]').forEach(function (b) {
+b.onclick = function () { $(b.dataset.close).classList.remove('show'); };
+});
+$('ov-rules').addEventListener('click', function (e) {
+if (e.target.id === 'ov-rules') e.target.classList.remove('show');
+});
+(function buildRules() {
+var desc = {
+pinghu: '普通四组面子 + 一对将',
+duidui: '四组刻子 + 一对将',
+qidui: '七组对子（门清）',
+longqidui: '七对中含四张相同（带根）',
+qingyise: '全部同一种花色',
+qingdui: '清一色 + 对对胡',
+qingqidui: '清一色 + 七对',
+qinglongqidui: '清一色 + 龙七对',
+jiangdui: '对对胡且全由 2、5、8 组成',
+jingoudiao: '四组已碰杠，手上只剩单吊',
+qingjingou: '清一色 + 金钩钓'
+};
+var html = '<tr><td>牌型</td><td>说明</td></tr>';
+M.PATTERN_TABLE.forEach(function (p) {
+html += '<tr><td>' + p.name + '</td><td>' + p.fan + ' 番 · ' + (desc[p.key] || '') + '</td></tr>';
+});
+html += '<tr><td>附加番</td><td>根（每个四张 +1）、自摸、杠上花 / 杠上炮、抢杠胡、海底捞月，均可在约定里开关；天胡 / 地胡按 8 番</td></tr>';
+$('rules-table').innerHTML = html;
+})();
+renderConfig();
+applyCfgToUI();
+document.querySelector('[data-preset="chengdu"]').classList.add('on');
+render();
+window.__MJ_UI = { S: S, startRound: startRound, io: io, render: render };
+})();
+</script><script>
+(function(){
+if (!('serviceWorker' in navigator)) return;
+if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+window.addEventListener('load', function(){
+navigator.serviceWorker.register('sw.js', { scope: './' }).then(function(reg){
+// 有新版本就绪时提示（不打断对局，下次打开生效）
+if (reg.waiting) window.__mjUpdateReady = true;
+}).catch(function(){  });
+});
+})();
+</script></body></html>
