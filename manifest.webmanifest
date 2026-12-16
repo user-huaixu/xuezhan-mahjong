@@ -1,0 +1,18 @@
+{
+  "name": "四川麻将 · 血战到底",
+  "short_name": "血战麻将",
+  "description": "单机离线四川麻将（血战到底），开局可约定换三张、杠加番、底分、封顶等线下口头规则，初始 100 元、无上下限。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0D141B",
+  "theme_color": "#0D141B",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
